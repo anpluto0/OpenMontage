@@ -26,6 +26,9 @@ html,body{margin:0;background:var(--g1)}
 #badge{position:absolute;left:0;width:1080px;top:645px;text-align:center;z-index:6;opacity:0}
 #badge div{display:inline-block;background:#1FAA59;color:#fff;font-weight:800;font-size:44px;padding:16px 34px 20px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 #badge small{display:block;font-weight:500;font-size:28px;margin-top:6px;opacity:.95}
+.pl{display:flex;align-items:center;gap:28px;background:#fff;color:var(--ink);border-radius:36px;padding:28px 36px;margin-bottom:28px;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;font-weight:800;font-size:50px;line-height:1.1}
+.pl b{flex:none;width:96px;height:96px;border-radius:48px;background:var(--yel);font-size:58px;line-height:96px;text-align:center}
+.pl small{display:block;font-weight:500;font-size:32px;margin-top:6px;color:#3c4048}
 #endc{position:absolute;inset:0;z-index:20;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 50% 40%,#24804A 0%,var(--g2) 45%,var(--g1) 100%);color:#fff;text-align:center}
 #endc .ok{width:180px;height:180px;border-radius:90px;background:var(--yel);color:var(--ink);font-weight:800;font-size:120px;line-height:180px}
 #endc h1{font-size:78px;line-height:1.08;margin:50px 0 0;letter-spacing:-1px}
@@ -34,16 +37,19 @@ html,body{margin:0;background:var(--g1)}
 #endc .ge span{width:84px;height:84px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center}
 </style></head>
 <body>
-<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="63.43">
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="67.83">
 <div id="shadow"></div>
-<video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="63.43" data-track-index="0" muted playsinline></video>
+<video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="67.83" data-track-index="0" muted playsinline></video>
 <svg id="bezel" viewBox="0 0 722 1560"><path fill-rule="evenodd" fill="#0A0C10" d="M-20 -20 H742 V1580 H-20Z M56 0 H666 Q722 0 722 56 V1504 Q722 1560 666 1560 H56 Q0 1560 0 1504 V56 Q0 0 56 0Z"/></svg>
 <div id="marks"></div>
+<div id="plan" style="position:absolute;left:90px;width:900px;top:900px;z-index:7">
+ <div class="pl" id="pl1"><b>1</b><div>Привязать карту<small>только один раз</small></div></div>
+ <div class="pl" id="pl2"><b>2</b><div>Выводить деньги<small>сколько угодно раз, без повторной привязки</small></div></div></div>
 <div id="badge"><div>✓ Карта любого банка<small>Kaspi · Halyk · Forte · Jusan · Freedom и другие</small></div></div>
 <div id="top"></div>
 <div id="caps" style="position:absolute;inset:0;z-index:12;pointer-events:none"></div>
 <div id="endc"><div class="ok">✓</div><h1>Готово! Деньги<br>на вашей карте</h1><p>Сохраните, чтобы не потерять</p><div class="ge"><span><img src="assets/ge_mark.svg" style="width:60px;height:60px"/></span>Green Express</div></div>
-<audio id="vo" src="assets/mix.wav" data-start="0" data-duration="63.43" data-track-index="10" data-volume="1"></audio>
+<audio id="vo" src="assets/mix.wav" data-start="0" data-duration="67.83" data-track-index="10" data-volume="1"></audio>
 </div>
 <script>
 window.__timelines=window.__timelines||{};
@@ -76,60 +82,63 @@ function cap(i,a,b,part,txt){
   tl.fromTo(d,{opacity:0,y:24},{opacity:1,y:0,duration:.3,ease:'power2.out'},a);
   tl.to(d,{opacity:0,y:-16,duration:.22,ease:'power2.in'},b-.18);
 }
-hl(0,208.25,700.75,536.25,102.375,0.8,6.6,false,false);
-hl(1,242.375,812.875,595.969,88.969,3.2,6.6,false,false);
-hl(2,764.0,1723.281,134.062,119.438,7.667,9.217,true,true);
-hl(3,209.469,1023.719,659.344,123.094,9.7,12.45,true,false);
-hl(4,421.531,1731.812,236.438,78.0,13.0,14.25,true,true);
-hl(5,209.469,561.812,661.781,115.781,14.833,16.083,true,false);
-hl(6,260.656,843.344,561.844,366.844,17.033,22.433,false,false);
-hl(7,336.219,1247.969,407.062,76.781,22.433,26.533,true,false);
-hl(8,209.469,1110.25,664.219,131.625,26.767,28.567,false,false);
-hl(9,209.469,1266.25,664.219,87.75,28.567,30.667,true,false);
-hl(10,264.312,973.75,554.531,68.25,30.867,32.367,false,false);
-hl(11,220.438,1778.125,638.625,82.875,32.467,33.767,true,true);
-hl(12,203.375,662.969,672.75,121.875,33.867,36.267,false,false);
-hl(13,208.25,700.75,536.25,102.375,36.567,39.267,false,false);
-hl(14,242.375,812.875,595.969,88.969,39.267,42.417,true,false);
-hl(15,219.219,581.312,639.844,120.656,42.333,43.833,false,false);
-hl(16,219.219,772.656,639.844,112.125,43.833,44.833,false,false);
-hl(17,207.031,970.094,663.0,88.969,44.833,45.783,true,false);
-hl(18,215.562,1713.531,648.375,88.969,45.833,48.283,true,true);
-hl(19,209.469,742.188,664.219,158.438,48.933,54.033,false,false);
-hl(20,252.125,547.188,575.25,286.406,54.133,55.833,false,false);
-hl(21,188.75,403.375,704.438,126.75,56.033,59.433,false,false);
-cap(0,0,6.667,"AlgaPay · инструкция","Вывод доступен.<br>Что дальше?");
-cap(1,6.367,13.2,"Часть 1 · привязка карты","Профиль → Мои счета");
-cap(2,12.9,16.333,"Часть 1 · привязка карты","Добавить → Банковская карта");
-cap(3,16.033,26.867,"Часть 1 · привязка карты","Данные карты → Сохранить");
-cap(4,26.567,30.867,"Часть 1 · привязка карты","Код из СМС → Подтвердить");
-cap(5,30.567,36.367,"Часть 1 · привязка карты","✓ Карта привязана");
-cap(6,36.067,42.633,"Часть 2 · вывод денег","Получить оплату");
-cap(7,42.333,45.933,"Часть 2 · вывод денег","Сумма и карта → Подтвердить");
-cap(8,45.633,54.133,"Часть 2 · вывод денег","Подписать → код из СМС");
-cap(9,53.833,60.23,"Часть 2 · вывод денег","✓ Деньги на карте");
+hl(0,208.25,700.75,536.25,102.375,0.8,4.6,false,false);
+hl(1,242.375,812.875,595.969,88.969,2.4,4.6,false,false);
+hl(2,764.0,1723.281,134.062,119.438,12.067,13.617,true,true);
+hl(3,209.469,1023.719,659.344,123.094,14.1,16.85,true,false);
+hl(4,421.531,1731.812,236.438,78.0,17.4,18.65,true,true);
+hl(5,209.469,561.812,661.781,115.781,19.233,20.483,true,false);
+hl(6,260.656,843.344,561.844,366.844,21.433,26.833,false,false);
+hl(7,336.219,1247.969,407.062,76.781,26.833,30.933,true,false);
+hl(8,209.469,1110.25,664.219,131.625,31.167,32.967,false,false);
+hl(9,209.469,1266.25,664.219,87.75,32.967,35.067,true,false);
+hl(10,264.312,973.75,554.531,68.25,35.267,36.767,false,false);
+hl(11,220.438,1778.125,638.625,82.875,36.867,38.167,true,true);
+hl(12,203.375,662.969,672.75,121.875,38.267,40.667,false,false);
+hl(13,208.25,700.75,536.25,102.375,40.967,43.667,false,false);
+hl(14,242.375,812.875,595.969,88.969,43.667,46.817,true,false);
+hl(15,219.219,581.312,639.844,120.656,46.733,48.233,false,false);
+hl(16,219.219,772.656,639.844,112.125,48.233,49.233,false,false);
+hl(17,207.031,970.094,663.0,88.969,49.233,50.183,true,false);
+hl(18,215.562,1713.531,648.375,88.969,50.233,52.683,true,true);
+hl(19,209.469,742.188,664.219,158.438,53.333,58.433,false,false);
+hl(20,252.125,547.188,575.25,286.406,58.533,60.233,false,false);
+hl(21,188.75,403.375,704.438,126.75,60.433,63.833,false,false);
+cap(0,0,11.067,"AlgaPay · инструкция","Вывод доступен.<br>Что дальше?");
+cap(1,10.767,17.6,"Часть 1 · привязка карты","Профиль → Мои счета");
+cap(2,17.3,20.733,"Часть 1 · привязка карты","Добавить → Банковская карта");
+cap(3,20.433,31.267,"Часть 1 · привязка карты","Данные карты → Сохранить");
+cap(4,30.967,35.267,"Часть 1 · привязка карты","Код из СМС → Подтвердить");
+cap(5,34.967,40.767,"Часть 1 · привязка карты","✓ Карта привязана");
+cap(6,40.467,47.033,"Часть 2 · вывод денег","Получить оплату");
+cap(7,46.733,50.333,"Часть 2 · вывод денег","Сумма и карта → Подтвердить");
+cap(8,50.033,58.533,"Часть 2 · вывод денег","Подписать → код из СМС");
+cap(9,58.233,64.63,"Часть 2 · вывод денег","✓ Деньги на карте");
 cam(1.15,50.484,0,0);
-cam(1.0,-233.125,6.217,.6);
-cam(1.0,-453.0,7.217,.6);
-cam(1.1,18.719,9.15,.6);
-cam(1.0,-440.812,12.75,.6);
-cam(1.15,102.609,14.483,.6);
-cam(1.2,-85.0,15.883,.6);
-cam(1.2,-289.75,26.417,.6);
-cam(1.2,-18.0,30.417,.6);
-cam(1.0,-499.562,31.917,.6);
-cam(1.25,142.734,33.517,.6);
-cam(1.25,86.562,35.917,.6);
-cam(1.25,86.094,42.183,.6);
-cam(1.0,-433.75,45.483,.6);
-cam(1.2,19.75,48.483,.6);
-cam(1.15,152.531,53.683,.6);
-cam(1.15,232.687,55.683,.6);
-tl.fromTo('#badge',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},16.633);
-tl.to('#badge',{opacity:0,duration:.25},22.233);
-tl.fromTo('#endc',{opacity:0},{opacity:1,duration:.4},60.23);
-tl.from('#endc .ok',{scale:0,duration:.45,ease:'back.out(2.5)'},60.33);
-tl.from(['#endc h1','#endc p','#endc .ge'],{opacity:0,y:30,duration:.35,stagger:.15},60.48);
-tl.set({},{},63.43);
+cam(1.0,-233.125,10.617,.6);
+cam(1.0,-453.0,11.617,.6);
+cam(1.1,18.719,13.55,.6);
+cam(1.0,-440.812,17.15,.6);
+cam(1.15,102.609,18.883,.6);
+cam(1.2,-85.0,20.283,.6);
+cam(1.2,-289.75,30.817,.6);
+cam(1.2,-18.0,34.817,.6);
+cam(1.0,-499.562,36.317,.6);
+cam(1.25,142.734,37.917,.6);
+cam(1.25,86.562,40.317,.6);
+cam(1.25,86.094,46.583,.6);
+cam(1.0,-433.75,49.883,.6);
+cam(1.2,19.75,52.883,.6);
+cam(1.15,152.531,58.083,.6);
+cam(1.15,232.687,60.083,.6);
+tl.fromTo('#pl1',{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},4.7);
+tl.fromTo('#pl2',{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},7.3);
+tl.to(['#pl1','#pl2'],{opacity:0,duration:.3},10.717);
+tl.fromTo('#badge',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},21.033);
+tl.to('#badge',{opacity:0,duration:.25},26.633);
+tl.fromTo('#endc',{opacity:0},{opacity:1,duration:.4},64.63);
+tl.from('#endc .ok',{scale:0,duration:.45,ease:'back.out(2.5)'},64.73);
+tl.from(['#endc h1','#endc p','#endc .ge'],{opacity:0,y:30,duration:.35,stagger:.15},64.88);
+tl.set({},{},67.83);
 window.__timelines['main']=tl;
 </script></body></html>

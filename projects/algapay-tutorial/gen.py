@@ -15,7 +15,7 @@ CAM = {"hook": [(0,1.15,330,760)], "prof": [(0,1.0,700,960),(1.0,1.0,1184,1330)]
        "sign": [(0,1.0,1160,1320),(3.0,1.2,420,850)], "done": [(0,1.15,300,820),(2.0,1.15,200,760)]}
 # подсветки: сегмент, (x,y,w,h) в пикселях записи, от, до (сек от начала сегмента), момент тапа (сек) или None
 HL = [
- ("hook", (24,296,440,84), .8, 6.6, None), ("hook", (52,388,489,73), 3.2, 6.6, None),
+ ("hook", (24,296,440,84), .8, 4.6, None), ("hook", (52,388,489,73), 2.4, 4.6, None),
  ("prof", (480,1135,110,98), 1.3, 2.85, 2.85),
  ("acc",  (25,561,541,101), .4, 3.15, 3.15),
  ("add",  (199,1142,194,64), .1, 1.35, 1.35),
@@ -43,7 +43,7 @@ CAP = [  # (с, по, подзаголовок-часть, текст)
  (S["done"]["start"], END-3.2, "Часть 2 · вывод денег", "✓ Деньги на карте"),
 ]
 ENDCARD = END - 3.2
-VO = {"T1": .3, "T2": S["prof"]["start"]+.15, "T3": S["add"]["start"]+.25, "T4": S["form"]["start"]+.85,
+VO = {"T1": .3, "T2": S["prof"]["start"]+.4, "T3": S["add"]["start"]+.25, "T4": S["form"]["start"]+.85,
       "T5": S["kaspi"]["start"]+.2, "T6": S["mine"]["start"]+.1, "T7": S["home"]["start"]+.3, "T8": S["wd"]["start"]+.2,
       "T9": S["sign"]["start"]+.8, "T10": S["done"]["start"]+.8, "T11": ENDCARD+.35}
 # ---------- аудио ----------
@@ -108,6 +108,9 @@ html,body{{margin:0;background:var(--g1)}}
 #badge{{position:absolute;left:0;width:1080px;top:{round(PY+250*K)}px;text-align:center;z-index:6;opacity:0}}
 #badge div{{display:inline-block;background:#1FAA59;color:#fff;font-weight:800;font-size:44px;padding:16px 34px 20px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.35)}}
 #badge small{{display:block;font-weight:500;font-size:28px;margin-top:6px;opacity:.95}}
+.pl{{display:flex;align-items:center;gap:28px;background:#fff;color:var(--ink);border-radius:36px;padding:28px 36px;margin-bottom:28px;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;font-weight:800;font-size:50px;line-height:1.1}}
+.pl b{{flex:none;width:96px;height:96px;border-radius:48px;background:var(--yel);font-size:58px;line-height:96px;text-align:center}}
+.pl small{{display:block;font-weight:500;font-size:32px;margin-top:6px;color:#3c4048}}
 #endc{{position:absolute;inset:0;z-index:20;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 50% 40%,#24804A 0%,var(--g2) 45%,var(--g1) 100%);color:#fff;text-align:center}}
 #endc .ok{{width:180px;height:180px;border-radius:90px;background:var(--yel);color:var(--ink);font-weight:800;font-size:120px;line-height:180px}}
 #endc h1{{font-size:78px;line-height:1.08;margin:50px 0 0;letter-spacing:-1px}}
@@ -121,6 +124,9 @@ html,body{{margin:0;background:var(--g1)}}
 <video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="{END}" data-track-index="0" muted playsinline></video>
 <svg id="bezel" viewBox="0 0 {round(592*K)} {round(1280*K)}"><path fill-rule="evenodd" fill="#0A0C10" d="M-20 -20 H{round(592*K)+20} V{round(1280*K)+20} H-20Z M56 0 H{round(592*K)-56} Q{round(592*K)} 0 {round(592*K)} 56 V{round(1280*K)-56} Q{round(592*K)} {round(1280*K)} {round(592*K)-56} {round(1280*K)} H56 Q0 {round(1280*K)} 0 {round(1280*K)-56} V56 Q0 0 56 0Z"/></svg>
 <div id="marks"></div>
+<div id="plan" style="position:absolute;left:90px;width:900px;top:900px;z-index:7">
+ <div class="pl" id="pl1"><b>1</b><div>Привязать карту<small>только один раз</small></div></div>
+ <div class="pl" id="pl2"><b>2</b><div>Выводить деньги<small>сколько угодно раз, без повторной привязки</small></div></div></div>
 <div id="badge"><div>✓ Карта любого банка<small>Kaspi · Halyk · Forte · Jusan · Freedom и другие</small></div></div>
 <div id="top"></div>
 <div id="caps" style="position:absolute;inset:0;z-index:12;pointer-events:none"></div>
@@ -160,6 +166,9 @@ function cap(i,a,b,part,txt){{
 }}
 {chr(10).join(js)}
 {chr(10).join(cam)}
+tl.fromTo('#pl1',{{opacity:0,y:40}},{{opacity:1,y:0,duration:.4,ease:'back.out(2)'}},{T(4.7)});
+tl.fromTo('#pl2',{{opacity:0,y:40}},{{opacity:1,y:0,duration:.4,ease:'back.out(2)'}},{T(7.3)});
+tl.to(['#pl1','#pl2'],{{opacity:0,duration:.3}},{T(S['hook']['end']-.35)});
 tl.fromTo('#badge',{{opacity:0,scale:.7}},{{opacity:1,scale:1,duration:.4,ease:'back.out(2)'}},{T(badge_t0)});
 tl.to('#badge',{{opacity:0,duration:.25}},{T(S['form']['start']+6.2)});
 tl.fromTo('#endc',{{opacity:0}},{{opacity:1,duration:.4}},{T(ENDCARD)});
