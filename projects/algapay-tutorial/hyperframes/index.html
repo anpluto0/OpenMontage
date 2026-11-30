@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>AlgaPay · как вывести деньги</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:Onest;font-weight:800;src:url(assets/onest-cyrillic-800-normal.woff2);unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Onest;font-weight:800;src:url(assets/onest-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2010-2027,U+2192,U+2713,U+00B7,U+00AB,U+00BB,U+20B8}
+@font-face{font-family:Onest;font-weight:500;src:url(assets/onest-cyrillic-400-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:500;src:url(assets/onest-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2010-2027,U+2192,U+00B7}
+:root{--g1:#0E3A22;--g2:#1C6B3A;--yel:#FFD54A;--white:#fff;--ink:#14161B}
+html,body{margin:0;background:var(--g1)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Onest,sans-serif;background:radial-gradient(120% 70% at 50% 35%,#24804A 0%,var(--g2) 40%,var(--g1) 100%)}
+.abs{position:absolute}
+#phone{position:absolute;left:216px;top:420px;width:648px;height:1400px;z-index:2}
+#bezel,#marks{position:absolute;left:216px;top:420px;width:648px;height:1400px;pointer-events:none}
+#bezel{z-index:3} #marks{z-index:4;left:0;top:0;width:1080px;height:1920px}
+#shadow{position:absolute;left:202px;top:406px;width:676px;height:1428px;border-radius:70px;background:#0A0C10;box-shadow:0 40px 90px rgba(0,0,0,.45);z-index:1}
+.hl{position:absolute;border:6px solid var(--yel);border-radius:22px;box-shadow:0 0 0 6px rgba(255,213,74,.25),0 0 30px rgba(255,213,74,.55);opacity:0;box-sizing:border-box}
+.ar{position:absolute;width:110px;height:120px;opacity:0}
+.rip{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:60px;background:rgba(255,213,74,.55);border:5px solid #fff;opacity:0;box-sizing:border-box}
+#top{position:absolute;left:0;top:0;width:1080px;height:420px;z-index:10;background:linear-gradient(180deg,rgba(14,58,34,.98) 0%,rgba(14,58,34,.92) 78%,rgba(14,58,34,0) 100%)}
+.cap{position:absolute;left:0;top:150px;width:1080px;text-align:center;opacity:0}
+.part{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:30px;letter-spacing:.5px;text-transform:uppercase;padding:8px 24px 10px;border-radius:26px}
+.txt{margin-top:18px;color:#fff;font-weight:800;font-size:66px;line-height:1.08;letter-spacing:-1px;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+#logo{position:absolute;right:110px;top:186px;width:64px;height:64px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;z-index:11;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#badge{position:absolute;left:0;width:1080px;top:693px;text-align:center;z-index:6;opacity:0}
+#badge div{display:inline-block;background:#1FAA59;color:#fff;font-weight:800;font-size:44px;padding:16px 34px 20px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#badge small{display:block;font-weight:500;font-size:28px;margin-top:6px;opacity:.95}
+#endc{position:absolute;inset:0;z-index:20;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 50% 40%,#24804A 0%,var(--g2) 45%,var(--g1) 100%);color:#fff;text-align:center}
+#endc .ok{width:180px;height:180px;border-radius:90px;background:var(--yel);color:var(--ink);font-weight:800;font-size:120px;line-height:180px}
+#endc h1{font-size:78px;line-height:1.08;margin:50px 0 0;letter-spacing:-1px}
+#endc p{font-size:46px;font-weight:800;margin:40px 0 0;color:var(--yel)}
+#endc .ge{margin-top:70px;display:flex;align-items:center;gap:18px;font-size:40px;font-weight:800}
+#endc .ge span{width:84px;height:84px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="58.4">
+<div id="shadow"></div>
+<video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="58.4" data-track-index="0" muted playsinline></video>
+<svg id="bezel" viewBox="0 0 648 1400"><path fill-rule="evenodd" fill="#0A0C10" d="M-20 -20 H668 V1420 H-20Z M56 0 H592 Q648 0 648 56 V1344 Q648 1400 592 1400 H56 Q0 1400 0 1344 V56 Q0 0 56 0Z"/></svg>
+<div id="marks"></div>
+<div id="badge"><div>✓ Карта любого банка<small>Kaspi · Halyk · Forte · Jusan · Freedom и другие</small></div></div>
+<div id="top"></div>
+<div id="caps" style="position:absolute;inset:0;z-index:12;pointer-events:none"></div>
+<div id="endc"><div class="ok">✓</div><h1>Готово! Деньги<br>на вашей карте</h1><p>Сохраните, чтобы не потерять</p><div class="ge"><span><img src="assets/ge_mark.svg" style="width:60px;height:60px"/></span>Green Express</div></div>
+<audio id="vo" src="assets/mix.wav" data-start="0" data-duration="58.4" data-track-index="10" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+const M=document.getElementById('marks'), C=document.getElementById('caps');
+const CAMEL=['#phone','#bezel','#shadow','#marks','#badge'];
+const ARROW='<svg viewBox="0 0 110 120"><path d="M55 116 L8 62 H36 V4 H74 V62 H102Z" fill="#FFD54A" stroke="#14161B" stroke-width="6" stroke-linejoin="round"/></svg>';
+function hl(i,x,y,w,h,t0,t1,tap,up){
+  const d=document.createElement('div'); d.className='hl'; d.style.cssText=`left:${x-8}px;top:${y-8}px;width:${w+16}px;height:${h+16}px`; M.appendChild(d);
+  tl.fromTo(d,{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.3,ease:'back.out(2)'},t0);
+  tl.to(d,{scale:1.04,duration:.45,yoyo:true,repeat:Math.max(0,Math.floor((t1-t0-.6)/.45)),ease:'sine.inOut'},t0+.3);
+  tl.to(d,{opacity:0,duration:.2},t1);
+  if(tap){
+    const a=document.createElement('div'); a.className='ar'; a.innerHTML=ARROW; M.appendChild(a);
+    const cx=x+w/2-55; const ay= up? y-128 : y+h+8;
+    a.style.left=cx+'px'; a.style.top=ay+'px'; if(!up) a.style.transform='rotate(180deg)';
+    const ta=Math.max(t0,t1-1.4);
+    tl.fromTo(a,{opacity:0,y:up?-40:40},{opacity:1,y:0,duration:.35,ease:'back.out(2)'},ta);
+    tl.to(a,{y:up?14:-14,duration:.3,yoyo:true,repeat:1,ease:'sine.inOut'},ta+.4);
+    tl.to(a,{opacity:0,duration:.15},t1);
+    const r=document.createElement('div'); r.className='rip'; r.style.left=(x+w/2)+'px'; r.style.top=(y+h/2)+'px'; M.appendChild(r);
+    tl.fromTo(r,{opacity:.95,scale:.35},{opacity:0,scale:1.5,duration:.45,ease:'power2.out',immediateRender:false},t1-.28);
+  }
+}
+function cap(i,a,b,part,txt){
+  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><img src="assets/ge_mark.svg" style="width:34px;height:34px;vertical-align:-8px;margin-right:12px;background:#fff;border-radius:9px;padding:2px"/>${part}</div><div class="txt">${txt}</div>`; C.appendChild(d);
+  if(i===0) d.style.top='130px';
+  tl.fromTo(d,{opacity:0,y:24},{opacity:1,y:0,duration:.3,ease:'power2.out'},a);
+  tl.to(d,{opacity:0,y:-16,duration:.22,ease:'power2.in'},b-.18);
+}
+hl(0,242.25,743.75,481.25,91.875,0.8,6.667,false,false);
+hl(1,272.875,844.375,534.844,79.844,3.2,6.667,false,false);
+hl(2,741.0,1661.406,120.312,107.188,6.667,9.317,true,true);
+hl(3,243.344,1033.594,591.719,110.469,9.467,12.083,true,false);
+hl(4,433.656,1669.062,212.188,70.0,11.933,13.283,true,true);
+hl(5,243.344,619.062,593.906,103.906,13.233,15.05,true,false);
+hl(6,289.281,871.719,504.219,329.219,15.9,21.1,false,false);
+hl(7,357.094,1234.844,365.312,68.906,21.1,25.283,true,false);
+hl(8,243.344,1076.25,596.094,98.438,25.133,27.033,false,false);
+hl(9,243.344,1251.25,596.094,78.75,26.833,29.05,true,false);
+hl(10,292.562,988.75,497.656,61.25,29.1,30.3,false,false);
+hl(11,253.188,1710.625,573.125,74.375,30.3,31.65,true,true);
+hl(12,237.875,709.844,603.75,109.375,31.7,34.0,false,false);
+hl(13,242.25,743.75,481.25,91.875,34.3,36.8,false,false);
+hl(14,272.875,844.375,534.844,79.844,36.8,40.15,true,false);
+hl(15,252.094,636.562,574.219,108.281,40.0,41.5,false,false);
+hl(16,252.094,808.281,574.219,100.625,41.5,42.5,false,false);
+hl(17,241.156,985.469,595.0,79.844,42.5,43.317,true,false);
+hl(18,248.812,1652.656,581.875,79.844,43.167,45.75,true,true);
+hl(19,243.344,780.938,596.094,142.188,45.6,49.1,false,false);
+hl(20,281.625,605.938,516.25,257.031,49.2,51.1,false,false);
+hl(21,224.75,476.875,632.188,113.75,51.2,53.5,false,false);
+cap(0,0,6.667,"AlgaPay · инструкция","Вывод доступен.<br>Что дальше?");
+cap(1,6.467,12.133,"Часть 1 · привязка карты","Профиль → Мои счета");
+cap(2,11.933,15.1,"Часть 1 · привязка карты","Добавить → Банковская карта");
+cap(3,14.9,25.333,"Часть 1 · привязка карты","Данные карты → Сохранить");
+cap(4,25.133,29.1,"Часть 1 · привязка карты","Код из СМС → Подтвердить");
+cap(5,28.9,34.0,"Часть 1 · привязка карты","✓ Карта привязана");
+cap(6,33.8,40.2,"Часть 2 · вывод денег","Получить оплату");
+cap(7,40.0,43.367,"Часть 2 · вывод денег","Сумма и карта → Подтвердить");
+cap(8,43.167,49.1,"Часть 2 · вывод денег","Подписать → код из СМС");
+cap(9,48.9,55.2,"Часть 2 · вывод денег","✓ Деньги на карте");
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},0);
+tl.to(CAMEL,{y:-330,duration:.45,ease:'power2.inOut'},6.367);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},9.067);
+tl.to(CAMEL,{y:-330,duration:.45,ease:'power2.inOut'},11.833);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},13.033);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},14.8);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},25.033);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},26.733);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},28.8);
+tl.to(CAMEL,{y:-330,duration:.45,ease:'power2.inOut'},30.0);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},31.4);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},33.7);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},39.9);
+tl.to(CAMEL,{y:-330,duration:.45,ease:'power2.inOut'},43.067);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},45.5);
+tl.to(CAMEL,{y:0,duration:.45,ease:'power2.inOut'},48.8);
+tl.fromTo('#badge',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},15.5);
+tl.to('#badge',{opacity:0,duration:.25},20.9);
+tl.fromTo('#endc',{opacity:0},{opacity:1,duration:.4},55.2);
+tl.from('#endc .ok',{scale:0,duration:.45,ease:'back.out(2.5)'},55.3);
+tl.from(['#endc h1','#endc p','#endc .ge'],{opacity:0,y:30,duration:.35,stagger:.15},55.45);
+tl.set({},{},58.4);
+window.__timelines['main']=tl;
+</script></body></html>

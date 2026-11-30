@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Собирает hyperframes/index.html и audio/cues.json из edit/out/timeline.json."""
+import json, subprocess
+from pathlib import Path
+P = Path(__file__).parent
+TL = json.load(open(P/"edit/out/timeline.json")); S = {s["id"]: s for s in TL["segments"]}
+END = round(TL["total"], 2)
+K = 1400/1280; PX, PY = round(540-592*K/2), 420          # телефон на экране
+def scr(x, y): return PX + x*K, PY + y*K
+CAMUP = {"prof", "add", "upd", "sign"}; CAMY = -330
+# подсветки: сегмент, (x,y,w,h) в пикселях записи, от, до (сек от начала сегмента; None = до конца), тап в конце?
+HL = [
+ ("hook", (24,296,440,84), .8, None, False), ("hook", (52,388,489,73), 3.2, None, False),
+ ("prof", (480,1135,110,98), .2, None, True),
+ ("acc",  (25,561,541,101), .3, None, True),
+ ("add",  (199,1142,194,64), 0, None, True),
+ ("card", (25,182,543,95), .1, None, True),
+ ("form", (67,413,461,301), 1.0, 6.2, False), ("form", (129,745,334,63), 6.2, None, True),
+ ("kcode",(25,600,545,90), 0, None, False),
+ ("kok",  (25,760,545,72), 0, None, True),
+ ("forte",(70,520,455,56), .2, None, False),
+ ("upd",  (34,1180,524,68), .2, None, True),
+ ("mine", (20,265,552,100), .2, None, False),
+ ("home", (24,296,440,84), .5, 3.0, False), ("home", (52,388,489,73), 3.0, None, True),
+ ("wd",   (33,198,525,99), 0, 1.5, False), ("wd", (33,355,525,92), 1.5, 2.5, False), ("wd", (23,517,544,73), 2.5, None, True),
+ ("sign", (30,1127,532,73), 0, None, True),
+ ("sms",  (25,330,545,130), 0, None, False),
+ ("done", (60,170,472,235), .3, 2.2, False), ("done", (8,52,578,104), 2.3, 4.6, False),
+]
+CAP = [  # (с, по, подзаголовок-часть, текст)
+ (0, S["hook"]["end"], "AlgaPay · инструкция", "Вывод доступен.<br>Что дальше?"),
+ (S["prof"]["start"], S["acc"]["end"], "Часть 1 · привязка карты", "Профиль → Мои счета"),
+ (S["add"]["start"], S["card"]["end"], "Часть 1 · привязка карты", "Добавить → Банковская карта"),
+ (S["form"]["start"], S["form"]["end"], "Часть 1 · привязка карты", "Данные карты → Сохранить"),
+ (S["kcode"]["start"], S["kok"]["end"], "Часть 1 · привязка карты", "Код из СМС → Подтвердить"),
+ (S["forte"]["start"], S["mine"]["end"], "Часть 1 · привязка карты", "✓ Карта привязана"),
+ (S["home"]["start"], S["home"]["end"], "Часть 2 · вывод денег", "Получить оплату"),
+ (S["wd"]["start"], S["wd"]["end"], "Часть 2 · вывод денег", "Сумма и карта → Подтвердить"),
+ (S["sign"]["start"], S["sms"]["end"], "Часть 2 · вывод денег", "Подписать → код из СМС"),
+ (S["done"]["start"], END-3.2, "Часть 2 · вывод денег", "✓ Деньги на карте"),
+]
+ENDCARD = END - 3.2
+VO = {"T1": .3, "T2": S["prof"]["start"]+.15, "T3": S["add"]["start"]+.3, "T4": S["form"]["start"]+.9,
+      "T5": S["kcode"]["start"]+.15, "T6": S["mine"]["start"]+.1, "T7": S["home"]["start"]+.3, "T8": S["wd"]["start"]+.2,
+      "T9": S["sign"]["start"]+.55, "T10": S["done"]["start"]+.8, "T11": ENDCARD+.35}
+# ---------- аудио ----------
+cfg = json.load(open(P/"audio/cues.json")); cfg["duration"] = END
+for ln in cfg["lines"]: ln["start"] = round(VO[ln["id"]], 2); ln.setdefault("gain_db", 0)
+taps = [S[h[0]]["end"] - .3 for h in HL if h[4]]
+sfx = [dict(file="pop", at=round(t, 2), gain_db=-19) for t in taps]
+sfx += [dict(file="whoosh-short", at=round(S[k]["start"], 2), gain_db=-22) for k in ("prof", "home")]
+sfx += [dict(file="chime", at=round(S["mine"]["start"]+.1, 2), gain_db=-16, max=1.6),
+        dict(file="notification", at=round(S["done"]["start"]+2.1, 2), gain_db=-18, max=1.2),
+        dict(file="coin_collect", at=round(S["done"]["start"]+2.35, 2), gain_db=-18, max=1.2),
+        dict(file="chime", at=round(ENDCARD+.1, 2), gain_db=-19, max=1.6)]
+cfg["sfx"] = sfx
+cfg["sfx_peak_db"] = {"chime": -9.3, "coin_collect": -4.4, "notification": -2.7, "pop": -3.2, "whoosh-short": -2.1}
+cfg["sfx_lowpass"] = 7000
+cfg["music"] = {"file": "music/bgm.mp3", "gain_db": -19, "fade_out_at": END-1.5, "duck": {"threshold": .02, "ratio": 6, "attack": 15, "release": 350}}
+cfg["master"] = {"lufs": -14, "true_peak": -1.5}
+json.dump(cfg, open(P/"audio/cues.json", "w"), ensure_ascii=False, indent=1)
+# ---------- HTML ----------
+js = []
+def T(x): return round(x, 3)
+for i, (sid, (x, y, w, h), a, b, tap) in enumerate(HL):
+    s = S[sid]; t0 = s["start"] + a; t1 = s["start"] + (b if b is not None else s["dur"]) 
+    if tap: t1 = s["end"] - .05
+    X, Y = scr(x, y); W, Hh = w*K, h*K
+    up = (y + h/2) > 900            # стрелка сверху, указывает вниз
+    js.append(f"hl({i},{T(X)},{T(Y)},{T(W)},{T(Hh)},{T(t0)},{T(t1)},{'true' if tap else 'false'},{'true' if up else 'false'});")
+for i, (a, b, part, txt) in enumerate(CAP):
+    js.append(f"cap({i},{T(a)},{T(b)},{json.dumps(part, ensure_ascii=False)},{json.dumps(txt, ensure_ascii=False)});")
+cam = []
+for s in TL["segments"]:
+    cam.append(f"tl.to(CAMEL,{{y:{CAMY if s['id'] in CAMUP else 0},duration:.45,ease:'power2.inOut'}},{T(max(0, s['start']-.1))});")
+badge_t0, badge_t1 = S["form"]["start"]+.6, S["form"]["end"]-.1
+html = f"""<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>AlgaPay · как вывести деньги</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face{{font-family:Onest;font-weight:800;src:url(assets/onest-cyrillic-800-normal.woff2);unicode-range:U+0400-045F,U+2116}}
+@font-face{{font-family:Onest;font-weight:800;src:url(assets/onest-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2010-2027,U+2192,U+2713,U+00B7,U+00AB,U+00BB,U+20B8}}
+@font-face{{font-family:Onest;font-weight:500;src:url(assets/onest-cyrillic-400-normal.woff2);unicode-range:U+0400-045F}}
+@font-face{{font-family:Onest;font-weight:500;src:url(assets/onest-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2010-2027,U+2192,U+00B7}}
+:root{{--g1:#0E3A22;--g2:#1C6B3A;--yel:#FFD54A;--white:#fff;--ink:#14161B}}
+html,body{{margin:0;background:var(--g1)}}
+#root{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Onest,sans-serif;background:radial-gradient(120% 70% at 50% 35%,#24804A 0%,var(--g2) 40%,var(--g1) 100%)}}
+.abs{{position:absolute}}
+#phone{{position:absolute;left:{PX}px;top:{PY}px;width:{round(592*K)}px;height:{round(1280*K)}px;z-index:2}}
+#bezel,#marks{{position:absolute;left:{PX}px;top:{PY}px;width:{round(592*K)}px;height:{round(1280*K)}px;pointer-events:none}}
+#bezel{{z-index:3}} #marks{{z-index:4;left:0;top:0;width:1080px;height:1920px}}
+#shadow{{position:absolute;left:{PX-14}px;top:{PY-14}px;width:{round(592*K)+28}px;height:{round(1280*K)+28}px;border-radius:70px;background:#0A0C10;box-shadow:0 40px 90px rgba(0,0,0,.45);z-index:1}}
+.hl{{position:absolute;border:6px solid var(--yel);border-radius:22px;box-shadow:0 0 0 6px rgba(255,213,74,.25),0 0 30px rgba(255,213,74,.55);opacity:0;box-sizing:border-box}}
+.ar{{position:absolute;width:110px;height:120px;opacity:0}}
+.rip{{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:60px;background:rgba(255,213,74,.55);border:5px solid #fff;opacity:0;box-sizing:border-box}}
+#top{{position:absolute;left:0;top:0;width:1080px;height:420px;z-index:10;background:linear-gradient(180deg,rgba(14,58,34,.98) 0%,rgba(14,58,34,.92) 78%,rgba(14,58,34,0) 100%)}}
+.cap{{position:absolute;left:0;top:150px;width:1080px;text-align:center;opacity:0}}
+.part{{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:30px;letter-spacing:.5px;text-transform:uppercase;padding:8px 24px 10px;border-radius:26px}}
+.txt{{margin-top:18px;color:#fff;font-weight:800;font-size:66px;line-height:1.08;letter-spacing:-1px;text-shadow:0 4px 0 rgba(0,0,0,.25)}}
+#logo{{position:absolute;right:110px;top:186px;width:64px;height:64px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;z-index:11;box-shadow:0 4px 14px rgba(0,0,0,.2)}}
+#badge{{position:absolute;left:0;width:1080px;top:{round(PY+250*K)}px;text-align:center;z-index:6;opacity:0}}
+#badge div{{display:inline-block;background:#1FAA59;color:#fff;font-weight:800;font-size:44px;padding:16px 34px 20px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.35)}}
+#badge small{{display:block;font-weight:500;font-size:28px;margin-top:6px;opacity:.95}}
+#endc{{position:absolute;inset:0;z-index:20;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 50% 40%,#24804A 0%,var(--g2) 45%,var(--g1) 100%);color:#fff;text-align:center}}
+#endc .ok{{width:180px;height:180px;border-radius:90px;background:var(--yel);color:var(--ink);font-weight:800;font-size:120px;line-height:180px}}
+#endc h1{{font-size:78px;line-height:1.08;margin:50px 0 0;letter-spacing:-1px}}
+#endc p{{font-size:46px;font-weight:800;margin:40px 0 0;color:var(--yel)}}
+#endc .ge{{margin-top:70px;display:flex;align-items:center;gap:18px;font-size:40px;font-weight:800}}
+#endc .ge span{{width:84px;height:84px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center}}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="{END}">
+<div id="shadow"></div>
+<video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="{END}" data-track-index="0" muted playsinline></video>
+<svg id="bezel" viewBox="0 0 {round(592*K)} {round(1280*K)}"><path fill-rule="evenodd" fill="#0A0C10" d="M-20 -20 H{round(592*K)+20} V{round(1280*K)+20} H-20Z M56 0 H{round(592*K)-56} Q{round(592*K)} 0 {round(592*K)} 56 V{round(1280*K)-56} Q{round(592*K)} {round(1280*K)} {round(592*K)-56} {round(1280*K)} H56 Q0 {round(1280*K)} 0 {round(1280*K)-56} V56 Q0 0 56 0Z"/></svg>
+<div id="marks"></div>
+<div id="badge"><div>✓ Карта любого банка<small>Kaspi · Halyk · Forte · Jusan · Freedom и другие</small></div></div>
+<div id="top"></div>
+<div id="caps" style="position:absolute;inset:0;z-index:12;pointer-events:none"></div>
+<div id="endc"><div class="ok">✓</div><h1>Готово! Деньги<br>на вашей карте</h1><p>Сохраните, чтобы не потерять</p><div class="ge"><span><img src="assets/ge_mark.svg" style="width:60px;height:60px"/></span>Green Express</div></div>
+<audio id="vo" src="assets/mix.wav" data-start="0" data-duration="{END}" data-track-index="10" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{{}};
+const tl=gsap.timeline({{paused:true}});
+const M=document.getElementById('marks'), C=document.getElementById('caps');
+const CAMEL=['#phone','#bezel','#shadow','#marks','#badge'];
+const ARROW='<svg viewBox="0 0 110 120"><path d="M55 116 L8 62 H36 V4 H74 V62 H102Z" fill="#FFD54A" stroke="#14161B" stroke-width="6" stroke-linejoin="round"/></svg>';
+function hl(i,x,y,w,h,t0,t1,tap,up){{
+  const d=document.createElement('div'); d.className='hl'; d.style.cssText=`left:${{x-8}}px;top:${{y-8}}px;width:${{w+16}}px;height:${{h+16}}px`; M.appendChild(d);
+  tl.fromTo(d,{{opacity:0,scale:1.15}},{{opacity:1,scale:1,duration:.3,ease:'back.out(2)'}},t0);
+  tl.to(d,{{scale:1.04,duration:.45,yoyo:true,repeat:Math.max(0,Math.floor((t1-t0-.6)/.45)),ease:'sine.inOut'}},t0+.3);
+  tl.to(d,{{opacity:0,duration:.2}},t1);
+  if(tap){{
+    const a=document.createElement('div'); a.className='ar'; a.innerHTML=ARROW; M.appendChild(a);
+    const cx=x+w/2-55; const ay= up? y-128 : y+h+8;
+    a.style.left=cx+'px'; a.style.top=ay+'px'; if(!up) a.style.transform='rotate(180deg)';
+    const ta=Math.max(t0,t1-1.4);
+    tl.fromTo(a,{{opacity:0,y:up?-40:40}},{{opacity:1,y:0,duration:.35,ease:'back.out(2)'}},ta);
+    tl.to(a,{{y:up?14:-14,duration:.3,yoyo:true,repeat:1,ease:'sine.inOut'}},ta+.4);
+    tl.to(a,{{opacity:0,duration:.15}},t1);
+    const r=document.createElement('div'); r.className='rip'; r.style.left=(x+w/2)+'px'; r.style.top=(y+h/2)+'px'; M.appendChild(r);
+    tl.fromTo(r,{{opacity:.95,scale:.35}},{{opacity:0,scale:1.5,duration:.45,ease:'power2.out',immediateRender:false}},t1-.28);
+  }}
+}}
+function cap(i,a,b,part,txt){{
+  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><img src="assets/ge_mark.svg" style="width:34px;height:34px;vertical-align:-8px;margin-right:12px;background:#fff;border-radius:9px;padding:2px"/>${{part}}</div><div class="txt">${{txt}}</div>`; C.appendChild(d);
+  if(i===0) d.style.top='130px';
+  tl.fromTo(d,{{opacity:0,y:24}},{{opacity:1,y:0,duration:.3,ease:'power2.out'}},a);
+  tl.to(d,{{opacity:0,y:-16,duration:.22,ease:'power2.in'}},b-.18);
+}}
+{chr(10).join(js)}
+{chr(10).join(cam)}
+tl.fromTo('#badge',{{opacity:0,scale:.7}},{{opacity:1,scale:1,duration:.4,ease:'back.out(2)'}},{T(badge_t0)});
+tl.to('#badge',{{opacity:0,duration:.25}},{T(S['form']['start']+6.0)});
+tl.fromTo('#endc',{{opacity:0}},{{opacity:1,duration:.4}},{T(ENDCARD)});
+tl.from('#endc .ok',{{scale:0,duration:.45,ease:'back.out(2.5)'}},{T(ENDCARD+.1)});
+tl.from(['#endc h1','#endc p','#endc .ge'],{{opacity:0,y:30,duration:.35,stagger:.15}},{T(ENDCARD+.25)});
+tl.set({{}},{{}},{END});
+window.__timelines['main']=tl;
+</script></body></html>"""
+(P/"hyperframes/index.html").write_text(html)
+print("END", END, "taps", [round(t,2) for t in taps])
+print({k: round(v,2) for k, v in VO.items()})
