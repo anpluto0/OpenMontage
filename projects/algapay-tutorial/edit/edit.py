@@ -7,31 +7,31 @@ from pathlib import Path
 U = Path(sys.argv[1]); OUT = Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 SRC = {"A": U/"d3927353-IMG_2068.MP4", "B": U/"5cd97d40-IMG_2069.MP4", "C": U/"19c2bb6d-IMG_2070.MP4"}
 CO = (20, 66, 490, 104)            # строка компании + БИН
-XF = 0.2                            # кроссфейд между сегментами
-SEG = [
+XF = 0.3                            # кроссфейд между сегментами
+SEG = [   # blur: (x,y,w,h[,t0,t1]) — t0/t1 в секундах от начала сегмента (до пауз)
  dict(id="hook", s="C", a=0.0,   b=0.05, hs=0,   he=6.6, blur=[CO]),
- dict(id="prof", s="A", a=4.6,   b=5.95, hs=1.5, he=0,   blur=[CO], patch=("C", 0.5, (40, 296, 340, 76))),
- dict(id="acc",  s="A", a=9.6,   b=12.55,hs=0,   he=0,   blur=[(28,140,540,115),(28,268,540,262)]),
- dict(id="add",  s="A", a=18.7,  b=19.45,hs=0.6, he=0,   blur=[]),
- dict(id="card", s="A", a=19.5,  b=20.75,hs=0.7, he=0,   blur=[]),
- dict(id="form", s="A", a=40.0,  b=42.9, hs=0,   he=7.5, blur=[]),
- dict(id="kcode",s="B", a=12.5,  b=14.4, hs=0,   he=0,   blur=[(0,50,592,135),(250,410,120,58),(25,600,545,90),(0,780,592,75)]),
- dict(id="kok",  s="B", a=16.0,  b=17.85,hs=0.4, he=0,   blur=[(25,632,545,108),(250,440,120,52)]),
- dict(id="forte",s="B", a=31.0,  b=32.4, hs=0,   he=0,   blur=[(330,400,185,50)]),
- dict(id="upd",  s="B", a=40.6,  b=42.2, hs=0,   he=0,   blur=[(55,420,150,55),(55,915,150,55)]),
- dict(id="mine", s="B", a=46.0,  b=46.9, hs=0,   he=1.6, blur=[(20,272,310,85)]),
- dict(id="home", s="C", a=0.0,   b=0.75, hs=5.6, he=0,   blur=[CO]),
- dict(id="wd",   s="C", a=4.9,   b=7.65, hs=0.6, he=0,   blur=[(36,362,108,80),(148,400,130,36)]),
- dict(id="sign", s="C", a=17.95, b=18.55,hs=2.0, he=0,   blur=[(20,148,552,862)]),
- dict(id="sms",  s="C", a=20.9,  b=24.4, hs=0,   he=0,   blur=[(0,50,592,120),(40,222,512,74),(25,330,545,130),(140,785,240,70)]),
- dict(id="done", s="C", a=31.9,  b=35.6, hs=0,   he=5.8, blur=[(315,88,120,52)]),
+ dict(id="prof", s="A", a=4.6,   b=6.3,  hs=1.5, he=0,   blur=[CO], patch=("C", 0.5, (40, 296, 340, 76), 0, 1.35)),
+ dict(id="acc",  s="A", a=9.4,   b=13.3, hs=0,   he=0,   blur=[(28,140,540,115,0,3.25),(28,268,540,262,0,3.25)]),
+ dict(id="add",  s="A", a=18.6,  b=19.6, hs=0.6, he=0,   blur=[]),
+ dict(id="card", s="A", a=19.6,  b=21.0, hs=0.7, he=0,   blur=[]),
+ dict(id="form", s="A", a=39.7,  b=43.0, hs=0,   he=7.5, blur=[]),
+ dict(id="kaspi",s="B", a=12.5,  b=17.95,hs=0,   he=0,   blur=[(0,50,592,135,0,3.6),(250,410,120,58,0,2.7),(25,600,545,90,0,2.7),(0,780,592,75,0,2.7),
+                                                         (25,632,545,108,2.4,9),(250,440,120,52,2.4,9)]),
+ dict(id="forte",s="B", a=30.8,  b=32.6, hs=0,   he=0,   blur=[(330,400,185,50)]),
+ dict(id="upd",  s="B", a=40.4,  b=42.3, hs=0,   he=0,   blur=[(55,420,150,55),(55,915,150,55)]),
+ dict(id="mine", s="B", a=45.9,  b=47.0, hs=0,   he=1.6, blur=[(20,272,310,85)]),
+ dict(id="home", s="C", a=0.0,   b=0.95, hs=5.6, he=0,   blur=[CO]),
+ dict(id="wd",   s="C", a=4.8,   b=7.8,  hs=0.6, he=0,   blur=[(36,362,108,80),(148,400,130,36)]),
+ dict(id="sign", s="C", a=17.9,  b=24.4, hs=2.0, he=0,   blur=[(20,148,552,862,0,1.15),(0,50,592,120),(40,222,512,74,0.9,9),(25,330,545,130,0.9,9),(140,785,240,70,0.9,9)]),
+ dict(id="done", s="C", a=31.8,  b=35.6, hs=0,   he=5.8, blur=[(315,88,120,52,0,2.0)]),
 ]
 def blurchain(boxes, lbl):
     if not boxes: return f"[{lbl}]null[o]", "o"
     parts, cur = [f"[{lbl}]split={len(boxes)+1}[base]" + "".join(f"[c{i}]" for i in range(len(boxes)))], "base"
-    for i, (x, y, w, h) in enumerate(boxes):
+    for i, bx in enumerate(boxes):
+        x, y, w, h = bx[:4]; en = f":enable='between(t,{bx[4]},{bx[5]})'" if len(bx) > 4 else ""
         parts.append(f"[c{i}]crop={w}:{h}:{x}:{y},gblur=sigma=16:steps=3[b{i}]")
-        parts.append(f"[{cur}][b{i}]overlay={x}:{y}[m{i}]"); cur = f"m{i}"
+        parts.append(f"[{cur}][b{i}]overlay={x}:{y}{en}[m{i}]"); cur = f"m{i}"
     return ";".join(parts), cur
 tl, t = [], 0.0
 files = []
@@ -41,9 +41,9 @@ for i, s in enumerate(SEG):
     fc = "[0:v]fps=30,scale=592:1280,setsar=1[v0]"
     lbl = "v0"
     if "patch" in s:
-        ps, pt, (x, y, w, h) = s["patch"]
+        ps, pt, (x, y, w, h), p0, p1 = s["patch"]
         inp += ["-ss", str(pt), "-i", str(SRC[ps])]
-        fc += f";[1:v]scale=592:1280,crop={w}:{h}:{x}:{y},trim=end_frame=1,loop=-1:1:0,setpts=N/30/TB[pp];[v0][pp]overlay={x}:{y}:shortest=1[vp]"
+        fc += f";[1:v]scale=592:1280,crop={w}:{h}:{x}:{y},trim=end_frame=1,loop=-1:1:0,setpts=N/30/TB[pp];[v0][pp]overlay={x}:{y}:shortest=1:enable='between(t,{p0},{p1})'[vp]"
         lbl = "vp"
     bc, o = blurchain(s["blur"], lbl)
     fc += ";" + bc + f";[{o}]tpad=start_mode=clone:start_duration={s['hs']}:stop_mode=clone:stop_duration={s['he']},format=yuv420p[out]"
