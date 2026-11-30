@@ -1,5 +1,5 @@
 {
- "total": 64.633,
+ "total": 63.433,
  "segments": [
   {
    "id": "hook",
@@ -52,64 +52,64 @@
   {
    "id": "kaspi",
    "start": 26.567,
-   "dur": 5.5,
-   "end": 32.067,
-   "hold_start": 0,
+   "dur": 4.3,
+   "end": 30.867,
+   "hold_start": 1.5,
    "hold_end": 0
   },
   {
    "id": "forte",
-   "start": 31.767,
+   "start": 30.567,
    "dur": 1.8,
-   "end": 33.567,
+   "end": 32.367,
    "hold_start": 0,
    "hold_end": 0
   },
   {
    "id": "upd",
-   "start": 33.267,
+   "start": 32.067,
    "dur": 1.9,
-   "end": 35.167,
+   "end": 33.967,
    "hold_start": 0,
    "hold_end": 0
   },
   {
    "id": "mine",
-   "start": 34.867,
+   "start": 33.667,
    "dur": 2.7,
-   "end": 37.567,
+   "end": 36.367,
    "hold_start": 0,
    "hold_end": 1.6
   },
   {
    "id": "home",
-   "start": 37.267,
+   "start": 36.067,
    "dur": 6.567,
-   "end": 43.833,
+   "end": 42.633,
    "hold_start": 5.6,
    "hold_end": 0
   },
   {
    "id": "wd",
-   "start": 43.533,
+   "start": 42.333,
    "dur": 3.6,
-   "end": 47.133,
+   "end": 45.933,
    "hold_start": 0.6,
    "hold_end": 0
   },
   {
    "id": "sign",
-   "start": 46.833,
+   "start": 45.633,
    "dur": 8.5,
-   "end": 55.333,
+   "end": 54.133,
    "hold_start": 2.0,
    "hold_end": 0
   },
   {
    "id": "done",
-   "start": 55.033,
+   "start": 53.833,
    "dur": 9.6,
-   "end": 64.633,
+   "end": 63.433,
    "hold_start": 0,
    "hold_end": 5.8
   }
