@@ -163,7 +163,7 @@ html,body{{margin:0;background:var(--g1)}}
 <div id="badge"><div>{STR["badge"]}<small>{STR["badges"]}</small></div></div>
 <div id="top"></div>
 <div id="caps" style="position:absolute;inset:0;z-index:12;pointer-events:none"></div>
-<div id="endc"><div class="ok">✓</div><h1>{STR["end1"]}</h1><p>{STR["end2"]}</p><div class="ge"><svg viewBox="0 0 200 200" width="96" height="96" style="display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))"><circle cx="100" cy="100" r="94" fill="#F5BD04" stroke="#151515" stroke-width="12"/><text x="100" y="111" text-anchor="middle" font-family="Onest" font-weight="800" font-size="94" letter-spacing="-5" fill="#151515">GO</text><text x="100" y="152" text-anchor="middle" font-family="Onest" font-weight="800" font-size="40" letter-spacing="-1.5" fill="#151515">Courier</text></svg>GO Courier</div></div>
+<div id="endc"><div class="ok">✓</div><h1>{STR["end1"]}</h1><p>{STR["end2"]}</p><div class="ge"><img src="assets/go_logo.png" style="width:110px;height:110px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))"/>GO Courier</div></div>
 <audio id="vo" src="assets/mix.wav" data-start="0" data-duration="{END}" data-track-index="10" data-volume="1"></audio>
 </div>
 <script>
@@ -192,7 +192,7 @@ function hl(i,x,y,w,h,t0,t1,tap,up){{
   }}
 }}
 function cap(i,a,b,part,txt,fs){{
-  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><svg viewBox="0 0 200 200" width="40" height="40" style="vertical-align:-11px;margin-right:12px"><circle cx="100" cy="100" r="94" fill="#F5BD04" stroke="#151515" stroke-width="12"/><text x="100" y="111" text-anchor="middle" font-family="Onest" font-weight="800" font-size="94" letter-spacing="-5" fill="#151515">GO</text><text x="100" y="152" text-anchor="middle" font-family="Onest" font-weight="800" font-size="40" letter-spacing="-1.5" fill="#151515">Courier</text></svg>${{part}}</div><div class="txt" style="font-size:${{fs}}px">${{txt}}</div>`; C.appendChild(d);
+  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><img src="assets/go_logo.png" style="width:40px;height:40px;vertical-align:-11px;margin-right:12px;border-radius:50%;box-shadow:0 0 0 3px #151515"/>${{part}}</div><div class="txt" style="font-size:${{fs}}px">${{txt}}</div>`; C.appendChild(d);
   if(i===0) d.style.top='110px';
   tl.fromTo(d,{{opacity:0,y:24}},{{opacity:1,y:0,duration:.3,ease:'power2.out'}},a);
   tl.to(d,{{opacity:0,y:-12,duration:.2,ease:'power2.in'}},b);

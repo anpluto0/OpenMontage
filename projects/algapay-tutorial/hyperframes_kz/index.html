@@ -40,9 +40,9 @@ html,body{margin:0;background:var(--g1)}
 #endc .ge span{width:84px;height:84px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center}
 </style></head>
 <body>
-<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="69.67">
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="70.67">
 <div id="shadow"></div>
-<video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="69.67" data-track-index="0" muted playsinline></video>
+<video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="70.67" data-track-index="0" muted playsinline></video>
 <svg id="bezel" viewBox="0 0 722 1560"><path fill-rule="evenodd" fill="#0A0C10" d="M56 -14 H666 A70 70 0 0 1 736 56 V1504 A70 70 0 0 1 666 1574 H56 A70 70 0 0 1 -14 1504 V56 A70 70 0 0 1 56 -14Z M56 0 H666 Q722 0 722 56 V1504 Q722 1560 666 1560 H56 Q0 1560 0 1504 V56 Q0 0 56 0Z"/></svg>
 <div id="marks"></div>
 <div id="plan" style="position:absolute;left:90px;width:900px;top:900px;z-index:7">
@@ -51,8 +51,8 @@ html,body{margin:0;background:var(--g1)}
 <div id="badge"><div>✓ Кез келген банктің картасы<small>Kaspi · Halyk · Forte · Jusan · Freedom және т.б.</small></div></div>
 <div id="top"></div>
 <div id="caps" style="position:absolute;inset:0;z-index:12;pointer-events:none"></div>
-<div id="endc"><div class="ok">✓</div><h1>Дайын! Ақша<br>картаңызда</h1><p>Жоғалтпау үшін сақтап қойыңыз</p><div class="ge"><svg viewBox="0 0 200 200" width="96" height="96" style="display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))"><circle cx="100" cy="100" r="94" fill="#F5BD04" stroke="#151515" stroke-width="12"/><text x="100" y="111" text-anchor="middle" font-family="Onest" font-weight="800" font-size="94" letter-spacing="-5" fill="#151515">GO</text><text x="100" y="152" text-anchor="middle" font-family="Onest" font-weight="800" font-size="40" letter-spacing="-1.5" fill="#151515">Courier</text></svg>GO Courier</div></div>
-<audio id="vo" src="assets/mix.wav" data-start="0" data-duration="69.67" data-track-index="10" data-volume="1"></audio>
+<div id="endc"><div class="ok">✓</div><h1>Дайын! Ақша<br>картаңызда</h1><p>Жоғалтпау үшін сақтап қойыңыз</p><div class="ge"><img src="assets/go_logo.png" style="width:110px;height:110px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))"/>GO Courier</div></div>
+<audio id="vo" src="assets/mix.wav" data-start="0" data-duration="70.67" data-track-index="10" data-volume="1"></audio>
 </div>
 <script>
 window.__timelines=window.__timelines||{};
@@ -80,68 +80,68 @@ function hl(i,x,y,w,h,t0,t1,tap,up){
   }
 }
 function cap(i,a,b,part,txt,fs){
-  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><svg viewBox="0 0 200 200" width="40" height="40" style="vertical-align:-11px;margin-right:12px"><circle cx="100" cy="100" r="94" fill="#F5BD04" stroke="#151515" stroke-width="12"/><text x="100" y="111" text-anchor="middle" font-family="Onest" font-weight="800" font-size="94" letter-spacing="-5" fill="#151515">GO</text><text x="100" y="152" text-anchor="middle" font-family="Onest" font-weight="800" font-size="40" letter-spacing="-1.5" fill="#151515">Courier</text></svg>${part}</div><div class="txt" style="font-size:${fs}px">${txt}</div>`; C.appendChild(d);
+  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><img src="assets/go_logo.png" style="width:40px;height:40px;vertical-align:-11px;margin-right:12px;border-radius:50%;box-shadow:0 0 0 3px #151515"/>${part}</div><div class="txt" style="font-size:${fs}px">${txt}</div>`; C.appendChild(d);
   if(i===0) d.style.top='110px';
   tl.fromTo(d,{opacity:0,y:24},{opacity:1,y:0,duration:.3,ease:'power2.out'},a);
   tl.to(d,{opacity:0,y:-12,duration:.2,ease:'power2.in'},b);
 }
 hl(0,208.25,700.75,536.25,102.375,0.8,4.6,false,false);
 hl(1,242.375,812.875,595.969,88.969,2.4,4.6,false,false);
-hl(2,764.0,1723.281,134.062,119.438,13.267,14.817,true,true);
-hl(3,209.469,1023.719,659.344,123.094,15.3,18.05,true,false);
-hl(4,421.531,1731.812,236.438,78.0,18.6,19.85,true,true);
-hl(5,209.469,561.812,661.781,115.781,20.433,21.683,true,false);
-hl(6,260.656,843.344,561.844,366.844,22.633,25.633,false,false);
-hl(7,336.219,1247.969,407.062,76.781,25.633,29.033,true,false);
-hl(8,209.469,1110.25,664.219,131.625,30.467,32.267,false,false);
-hl(9,209.469,1266.25,664.219,87.75,32.267,34.167,true,false);
-hl(10,264.312,973.75,554.531,68.25,34.567,36.067,false,false);
-hl(11,220.438,1778.125,638.625,82.875,36.167,37.317,true,true);
-hl(12,203.375,662.969,672.75,121.875,37.567,39.967,false,false);
-hl(13,208.25,700.75,536.25,102.375,41.567,44.267,false,false);
-hl(14,242.375,812.875,595.969,88.969,44.267,47.067,true,false);
-hl(15,219.219,581.312,639.844,120.656,47.167,49.267,false,false);
-hl(16,219.219,772.656,639.844,112.125,49.267,50.267,false,false);
-hl(17,207.031,970.094,663.0,88.969,50.067,51.017,true,false);
-hl(18,215.562,1713.531,648.375,88.969,51.267,53.717,true,true);
-hl(19,209.469,742.188,664.219,158.438,54.367,59.467,false,false);
-hl(20,252.125,547.188,575.25,286.406,59.567,61.267,false,false);
-hl(21,188.75,403.375,704.438,126.75,61.467,64.867,false,false);
-cap(0,0,11.817,"AlgaPay · нұсқаулық","Шығару қолжетімді.<br>Әрі қарай не істейміз?",65);
-cap(1,12.047,18.35,"1-бөлім · картаны қосу","Профиль<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Мои счета",66);
-cap(2,18.58,21.483,"1-бөлім · картаны қосу","Добавить<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Банковская карта",53);
-cap(3,21.713,29.117,"1-бөлім · картаны қосу","Карта деректері<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Сохранить",53);
-cap(4,29.347,34.117,"1-бөлім · картаны қосу","СМС коды<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Подтвердить",65);
-cap(5,34.347,39.617,"1-бөлім · картаны қосу","✓ Карта қосылды",66);
-cap(6,39.847,47.017,"2-бөлім · ақша шығару","Получить оплату",66);
-cap(7,47.247,50.917,"2-бөлім · ақша шығару","Сома мен карта<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Подтвердить",51);
-cap(8,51.147,59.117,"2-бөлім · ақша шығару","Подписать<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>СМС коды",66);
-cap(9,59.347,66.02,"2-бөлім · ақша шығару","✓ Ақша картада",66);
+hl(2,764.0,1723.281,134.062,119.438,13.567,15.117,true,true);
+hl(3,209.469,1023.719,659.344,123.094,15.6,18.35,true,false);
+hl(4,421.531,1731.812,236.438,78.0,18.9,20.15,true,true);
+hl(5,209.469,561.812,661.781,115.781,20.733,21.983,true,false);
+hl(6,260.656,843.344,561.844,366.844,22.933,25.933,false,false);
+hl(7,336.219,1247.969,407.062,76.781,25.933,29.333,true,false);
+hl(8,209.469,1110.25,664.219,131.625,30.767,32.567,false,false);
+hl(9,209.469,1266.25,664.219,87.75,32.567,34.467,true,false);
+hl(10,264.312,973.75,554.531,68.25,34.867,36.367,false,false);
+hl(11,220.438,1778.125,638.625,82.875,36.467,37.617,true,true);
+hl(12,203.375,662.969,672.75,121.875,37.867,40.267,false,false);
+hl(13,208.25,700.75,536.25,102.375,41.867,44.567,false,false);
+hl(14,242.375,812.875,595.969,88.969,44.567,47.367,true,false);
+hl(15,219.219,581.312,639.844,120.656,47.467,49.567,false,false);
+hl(16,219.219,772.656,639.844,112.125,49.567,50.567,false,false);
+hl(17,207.031,970.094,663.0,88.969,50.367,51.317,true,false);
+hl(18,215.562,1713.531,648.375,88.969,51.567,54.017,true,true);
+hl(19,209.469,742.188,664.219,158.438,54.667,59.767,false,false);
+hl(20,252.125,547.188,575.25,286.406,59.867,61.567,false,false);
+hl(21,188.75,403.375,704.438,126.75,61.767,65.167,false,false);
+cap(0,0,12.117,"AlgaPay · нұсқаулық","Шығару қолжетімді.<br>Әрі қарай не істейміз?",65);
+cap(1,12.347,18.65,"1-бөлім · картаны қосу","Профиль<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Мои счета",66);
+cap(2,18.88,21.783,"1-бөлім · картаны қосу","Добавить<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Банковская карта",53);
+cap(3,22.013,29.417,"1-бөлім · картаны қосу","Карта деректері<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Сохранить",53);
+cap(4,29.647,34.417,"1-бөлім · картаны қосу","СМС коды<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Подтвердить",65);
+cap(5,34.647,39.917,"1-бөлім · картаны қосу","✓ Карта қосылды",66);
+cap(6,40.147,47.317,"2-бөлім · ақша шығару","Получить оплату",66);
+cap(7,47.547,51.217,"2-бөлім · ақша шығару","Сома мен карта<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Подтвердить",51);
+cap(8,51.447,59.417,"2-бөлім · ақша шығару","Подписать<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>СМС коды",66);
+cap(9,59.647,67.02,"2-бөлім · ақша шығару","✓ Ақша картада",66);
 cam(1.15,50.484,0,0);
-cam(1.0,-233.125,11.817,.6);
-cam(1.0,-453.0,12.817,.6);
-cam(1.1,18.719,14.75,.6);
-cam(1.0,-440.812,18.35,.6);
-cam(1.15,102.609,20.083,.6);
-cam(1.2,-85.0,21.483,.6);
-cam(1.2,-289.75,29.117,.6);
-cam(1.2,-18.0,34.117,.6);
-cam(1.0,-499.562,35.617,.6);
-cam(1.25,142.734,37.217,.6);
-cam(1.25,86.562,39.617,.6);
-cam(1.25,86.094,47.017,.6);
-cam(1.0,-433.75,50.917,.6);
-cam(1.2,19.75,53.917,.6);
-cam(1.15,152.531,59.117,.6);
-cam(1.15,232.687,61.117,.6);
+cam(1.0,-233.125,12.117,.6);
+cam(1.0,-453.0,13.117,.6);
+cam(1.1,18.719,15.05,.6);
+cam(1.0,-440.812,18.65,.6);
+cam(1.15,102.609,20.383,.6);
+cam(1.2,-85.0,21.783,.6);
+cam(1.2,-289.75,29.417,.6);
+cam(1.2,-18.0,34.417,.6);
+cam(1.0,-499.562,35.917,.6);
+cam(1.25,142.734,37.517,.6);
+cam(1.25,86.562,39.917,.6);
+cam(1.25,86.094,47.317,.6);
+cam(1.0,-433.75,51.217,.6);
+cam(1.2,19.75,54.217,.6);
+cam(1.15,152.531,59.417,.6);
+cam(1.15,232.687,61.417,.6);
 tl.fromTo('#pl1',{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},4.7);
 tl.fromTo('#pl2',{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},7.3);
-tl.to(['#pl1','#pl2'],{opacity:0,duration:.3},11.917);
-tl.fromTo('#badge',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},22.233);
-tl.to('#badge',{opacity:0,duration:.25},25.633);
-tl.fromTo('#endc',{opacity:0},{opacity:1,duration:.4},66.47);
-tl.from('#endc .ok',{scale:0,duration:.45,ease:'back.out(2.5)'},66.57);
-tl.from(['#endc h1','#endc p','#endc .ge'],{opacity:0,y:30,duration:.35,stagger:.15},66.72);
-tl.set({},{},69.67);
+tl.to(['#pl1','#pl2'],{opacity:0,duration:.3},12.217);
+tl.fromTo('#badge',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},22.533);
+tl.to('#badge',{opacity:0,duration:.25},25.933);
+tl.fromTo('#endc',{opacity:0},{opacity:1,duration:.4},67.47);
+tl.from('#endc .ok',{scale:0,duration:.45,ease:'back.out(2.5)'},67.57);
+tl.from(['#endc h1','#endc p','#endc .ge'],{opacity:0,y:30,duration:.35,stagger:.15},67.72);
+tl.set({},{},70.67);
 window.__timelines['main']=tl;
 </script></body></html>

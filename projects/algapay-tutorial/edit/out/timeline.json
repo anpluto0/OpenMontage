@@ -1,115 +1,115 @@
 {
- "total": 64.367,
+ "total": 64.667,
  "segments": [
   {
    "id": "hook",
    "start": 0.0,
-   "dur": 10.667,
-   "end": 10.667,
+   "dur": 10.967,
+   "end": 10.967,
    "hold_start": 0,
-   "hold_end": 10.6
+   "hold_end": 10.9
   },
   {
    "id": "prof",
-   "start": 10.367,
+   "start": 10.667,
    "dur": 3.233,
-   "end": 13.6,
+   "end": 13.9,
    "hold_start": 1.5,
    "hold_end": 0
   },
   {
    "id": "acc",
-   "start": 13.3,
+   "start": 13.6,
    "dur": 3.9,
-   "end": 17.2,
+   "end": 17.5,
    "hold_start": 0,
    "hold_end": 0
   },
   {
    "id": "add",
-   "start": 16.9,
+   "start": 17.2,
    "dur": 1.633,
-   "end": 18.533,
+   "end": 18.833,
    "hold_start": 0.6,
    "hold_end": 0
   },
   {
    "id": "card",
-   "start": 18.233,
+   "start": 18.533,
    "dur": 2.1,
-   "end": 20.333,
+   "end": 20.633,
    "hold_start": 0.7,
    "hold_end": 0
   },
   {
    "id": "form",
-   "start": 20.033,
+   "start": 20.333,
    "dur": 7.933,
-   "end": 27.967,
+   "end": 28.267,
    "hold_start": 0,
    "hold_end": 4.6
   },
   {
    "id": "kaspi",
-   "start": 27.667,
+   "start": 27.967,
    "dur": 4.3,
-   "end": 31.967,
+   "end": 32.267,
    "hold_start": 1.5,
    "hold_end": 0
   },
   {
    "id": "forte",
-   "start": 31.667,
+   "start": 31.967,
    "dur": 1.8,
-   "end": 33.467,
+   "end": 33.767,
    "hold_start": 0,
    "hold_end": 0
   },
   {
    "id": "upd",
-   "start": 33.167,
+   "start": 33.467,
    "dur": 1.9,
-   "end": 35.067,
+   "end": 35.367,
    "hold_start": 0,
    "hold_end": 0
   },
   {
    "id": "mine",
-   "start": 34.767,
+   "start": 35.067,
    "dur": 2.7,
-   "end": 37.467,
+   "end": 37.767,
    "hold_start": 0,
    "hold_end": 1.6
   },
   {
    "id": "home",
-   "start": 37.167,
+   "start": 37.467,
    "dur": 6.4,
-   "end": 43.567,
+   "end": 43.867,
    "hold_start": 5.6,
    "hold_end": 0
   },
   {
    "id": "wd",
-   "start": 43.267,
+   "start": 43.567,
    "dur": 3.6,
-   "end": 46.867,
+   "end": 47.167,
    "hold_start": 0.6,
    "hold_end": 0
   },
   {
    "id": "sign",
-   "start": 46.567,
+   "start": 46.867,
    "dur": 8.5,
-   "end": 55.067,
+   "end": 55.367,
    "hold_start": 2.0,
    "hold_end": 0
   },
   {
    "id": "done",
-   "start": 54.767,
+   "start": 55.067,
    "dur": 9.6,
-   "end": 64.367,
+   "end": 64.667,
    "hold_start": 0,
    "hold_end": 5.8
   }
