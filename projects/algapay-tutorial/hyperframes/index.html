@@ -9,18 +9,18 @@
 @font-face{font-family:Onest;font-weight:800;src:url(assets/onest-cyrillic-ext-800-normal.woff2);unicode-range:U+0460-052F}
 @font-face{font-family:Onest;font-weight:500;src:url(assets/onest-cyrillic-ext-400-normal.woff2);unicode-range:U+0460-052F}
 @font-face{font-family:Onest;font-weight:500;src:url(assets/onest-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2010-2027,U+2192,U+00B7}
-:root{--g1:#0E3A22;--g2:#1C6B3A;--yel:#FFD54A;--white:#fff;--ink:#14161B}
+:root{--g1:#0F1013;--g2:#1C1D22;--yel:#FFD54A;--white:#fff;--ink:#14161B}
 html,body{margin:0;background:var(--g1)}
-#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Onest,sans-serif;background:radial-gradient(120% 70% at 50% 35%,#24804A 0%,var(--g2) 40%,var(--g1) 100%)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Onest,sans-serif;background:radial-gradient(120% 70% at 50% 35%,#34302A 0%,var(--g2) 45%,var(--g1) 100%)}
 .abs{position:absolute}
 #phone{position:absolute;left:179px;top:340px;width:722px;height:1560px;z-index:2;clip-path:inset(2px round 54px);object-fit:fill}
 #bezel,#marks{position:absolute;left:179px;top:340px;width:722px;height:1560px;pointer-events:none}
 #bezel{z-index:3} #marks{z-index:4;left:0;top:0;width:1080px;height:1920px}
-#shadow{position:absolute;left:165px;top:326px;width:750px;height:1588px;border-radius:70px;background:#0A0C10;box-shadow:0 40px 90px rgba(0,0,0,.45);z-index:1}
+#shadow{position:absolute;left:165px;top:326px;width:750px;height:1588px;border-radius:70px;background:#0A0C10;box-shadow:0 0 0 3px rgba(245,189,4,.55),0 0 40px rgba(245,189,4,.18),0 40px 90px rgba(0,0,0,.6);z-index:1}
 .hl{position:absolute;border:6px solid var(--yel);border-radius:22px;box-shadow:0 0 0 6px rgba(255,213,74,.25),0 0 30px rgba(255,213,74,.55);opacity:0;box-sizing:border-box}
 .ar{position:absolute;width:96px;height:112px;opacity:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
 .rip{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:55px;background:rgba(255,255,255,.38);border:4px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;box-sizing:border-box}
-#top{position:absolute;left:0;top:0;width:1080px;height:360px;z-index:10;background:linear-gradient(180deg,#0E3A22 0%,#0F3D24 80%,rgba(15,61,36,0) 100%)}
+#top{position:absolute;left:0;top:0;width:1080px;height:360px;z-index:10;background:linear-gradient(180deg,#0F1013 0%,#121317 80%,rgba(18,19,23,0) 100%)}
 .cap{position:absolute;left:0;top:130px;width:1080px;text-align:center;opacity:0}
 .part{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:30px;letter-spacing:.5px;text-transform:uppercase;padding:8px 24px 10px;border-radius:26px}
 .txt{margin:18px auto 0;max-width:900px;color:#fff;font-weight:800;line-height:1.1;letter-spacing:-.5px;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.25)}
@@ -32,7 +32,7 @@ html,body{margin:0;background:var(--g1)}
 .pl{display:flex;align-items:center;gap:28px;background:#fff;color:var(--ink);border-radius:36px;padding:28px 36px;margin-bottom:28px;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;font-weight:800;font-size:50px;line-height:1.1}
 .pl b{flex:none;width:96px;height:96px;border-radius:48px;background:var(--yel);font-size:58px;line-height:96px;text-align:center}
 .pl small{display:block;font-weight:500;font-size:32px;margin-top:6px;color:#3c4048}
-#endc{position:absolute;inset:0;z-index:20;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 50% 40%,#24804A 0%,var(--g2) 45%,var(--g1) 100%);color:#fff;text-align:center}
+#endc{position:absolute;inset:0;z-index:20;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 50% 40%,#34302A 0%,var(--g2) 45%,var(--g1) 100%);color:#fff;text-align:center}
 #endc .ok{width:180px;height:180px;border-radius:90px;background:var(--yel);color:var(--ink);font-weight:800;font-size:120px;line-height:180px}
 #endc h1{font-size:78px;line-height:1.08;margin:50px 0 0;letter-spacing:-1px}
 #endc p{font-size:46px;font-weight:800;margin:40px 0 0;color:var(--yel)}
@@ -51,7 +51,7 @@ html,body{margin:0;background:var(--g1)}
 <div id="badge"><div>✓ Карта любого банка<small>Kaspi · Halyk · Forte · Jusan · Freedom и другие</small></div></div>
 <div id="top"></div>
 <div id="caps" style="position:absolute;inset:0;z-index:12;pointer-events:none"></div>
-<div id="endc"><div class="ok">✓</div><h1>Готово! Деньги<br>на вашей карте</h1><p>Сохраните, чтобы не потерять</p><div class="ge"><span><img src="assets/ge_mark.svg" style="width:60px;height:60px"/></span>Green Express</div></div>
+<div id="endc"><div class="ok">✓</div><h1>Готово! Деньги<br>на вашей карте</h1><p>Сохраните, чтобы не потерять</p><div class="ge"><svg viewBox="0 0 200 200" width="96" height="96" style="display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))"><circle cx="100" cy="100" r="94" fill="#F5BD04" stroke="#151515" stroke-width="12"/><text x="100" y="111" text-anchor="middle" font-family="Onest" font-weight="800" font-size="94" letter-spacing="-5" fill="#151515">GO</text><text x="100" y="152" text-anchor="middle" font-family="Onest" font-weight="800" font-size="40" letter-spacing="-1.5" fill="#151515">Courier</text></svg>GO Courier</div></div>
 <audio id="vo" src="assets/mix.wav" data-start="0" data-duration="64.37" data-track-index="10" data-volume="1"></audio>
 </div>
 <script>
@@ -80,7 +80,7 @@ function hl(i,x,y,w,h,t0,t1,tap,up){
   }
 }
 function cap(i,a,b,part,txt,fs){
-  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><img src="assets/ge_mark.svg" style="width:34px;height:34px;vertical-align:-8px;margin-right:12px;background:#fff;border-radius:9px;padding:2px"/>${part}</div><div class="txt" style="font-size:${fs}px">${txt}</div>`; C.appendChild(d);
+  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><svg viewBox="0 0 200 200" width="40" height="40" style="vertical-align:-11px;margin-right:12px"><circle cx="100" cy="100" r="94" fill="#F5BD04" stroke="#151515" stroke-width="12"/><text x="100" y="111" text-anchor="middle" font-family="Onest" font-weight="800" font-size="94" letter-spacing="-5" fill="#151515">GO</text><text x="100" y="152" text-anchor="middle" font-family="Onest" font-weight="800" font-size="40" letter-spacing="-1.5" fill="#151515">Courier</text></svg>${part}</div><div class="txt" style="font-size:${fs}px">${txt}</div>`; C.appendChild(d);
   if(i===0) d.style.top='110px';
   tl.fromTo(d,{opacity:0,y:24},{opacity:1,y:0,duration:.3,ease:'power2.out'},a);
   tl.to(d,{opacity:0,y:-12,duration:.2,ease:'power2.in'},b);
