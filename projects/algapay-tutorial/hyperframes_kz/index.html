@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<title>AlgaPay · ақшаны қалай шығару</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+@font-face{font-family:Onest;font-weight:800;src:url(assets/onest-cyrillic-800-normal.woff2);unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Onest;font-weight:800;src:url(assets/onest-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2010-2027,U+2192,U+2713,U+00B7,U+00AB,U+00BB,U+20B8}
+@font-face{font-family:Onest;font-weight:500;src:url(assets/onest-cyrillic-400-normal.woff2);unicode-range:U+0400-045F}
+@font-face{font-family:Onest;font-weight:800;src:url(assets/onest-cyrillic-ext-800-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:Onest;font-weight:500;src:url(assets/onest-cyrillic-ext-400-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:Onest;font-weight:500;src:url(assets/onest-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2010-2027,U+2192,U+00B7}
+:root{--g1:#0E3A22;--g2:#1C6B3A;--yel:#FFD54A;--white:#fff;--ink:#14161B}
+html,body{margin:0;background:var(--g1)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Onest,sans-serif;background:radial-gradient(120% 70% at 50% 35%,#24804A 0%,var(--g2) 40%,var(--g1) 100%)}
+.abs{position:absolute}
+#phone{position:absolute;left:179px;top:340px;width:722px;height:1560px;z-index:2;clip-path:inset(2px round 54px);object-fit:fill}
+#bezel,#marks{position:absolute;left:179px;top:340px;width:722px;height:1560px;pointer-events:none}
+#bezel{z-index:3} #marks{z-index:4;left:0;top:0;width:1080px;height:1920px}
+#shadow{position:absolute;left:165px;top:326px;width:750px;height:1588px;border-radius:70px;background:#0A0C10;box-shadow:0 40px 90px rgba(0,0,0,.45);z-index:1}
+.hl{position:absolute;border:6px solid var(--yel);border-radius:22px;box-shadow:0 0 0 6px rgba(255,213,74,.25),0 0 30px rgba(255,213,74,.55);opacity:0;box-sizing:border-box}
+.ar{position:absolute;width:96px;height:112px;opacity:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.rip{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:55px;background:rgba(255,255,255,.38);border:4px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;box-sizing:border-box}
+#top{position:absolute;left:0;top:0;width:1080px;height:360px;z-index:10;background:linear-gradient(180deg,#0E3A22 0%,#0F3D24 80%,rgba(15,61,36,0) 100%)}
+.cap{position:absolute;left:0;top:130px;width:1080px;text-align:center;opacity:0}
+.part{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:30px;letter-spacing:.5px;text-transform:uppercase;padding:8px 24px 10px;border-radius:26px}
+.txt{margin:18px auto 0;max-width:900px;color:#fff;font-weight:800;line-height:1.1;letter-spacing:-.5px;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sep{display:inline-block;vertical-align:middle;margin:0 16px;position:relative;top:-4px} .sep svg{display:block}
+#logo{position:absolute;right:110px;top:186px;width:64px;height:64px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;z-index:11;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#badge{position:absolute;left:0;width:1080px;top:645px;text-align:center;z-index:6;opacity:0}
+#badge div{display:inline-block;background:#1FAA59;color:#fff;font-weight:800;font-size:44px;padding:16px 34px 20px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#badge small{display:block;font-weight:500;font-size:28px;margin-top:6px;opacity:.95}
+.pl{display:flex;align-items:center;gap:28px;background:#fff;color:var(--ink);border-radius:36px;padding:28px 36px;margin-bottom:28px;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;font-weight:800;font-size:50px;line-height:1.1}
+.pl b{flex:none;width:96px;height:96px;border-radius:48px;background:var(--yel);font-size:58px;line-height:96px;text-align:center}
+.pl small{display:block;font-weight:500;font-size:32px;margin-top:6px;color:#3c4048}
+#endc{position:absolute;inset:0;z-index:20;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 70% at 50% 40%,#24804A 0%,var(--g2) 45%,var(--g1) 100%);color:#fff;text-align:center}
+#endc .ok{width:180px;height:180px;border-radius:90px;background:var(--yel);color:var(--ink);font-weight:800;font-size:120px;line-height:180px}
+#endc h1{font-size:78px;line-height:1.08;margin:50px 0 0;letter-spacing:-1px}
+#endc p{font-size:46px;font-weight:800;margin:40px 0 0;color:var(--yel)}
+#endc .ge{margin-top:70px;display:flex;align-items:center;gap:18px;font-size:40px;font-weight:800}
+#endc .ge span{width:84px;height:84px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="69.67">
+<div id="shadow"></div>
+<video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="69.67" data-track-index="0" muted playsinline></video>
+<svg id="bezel" viewBox="0 0 722 1560"><path fill-rule="evenodd" fill="#0A0C10" d="M56 -14 H666 A70 70 0 0 1 736 56 V1504 A70 70 0 0 1 666 1574 H56 A70 70 0 0 1 -14 1504 V56 A70 70 0 0 1 56 -14Z M56 0 H666 Q722 0 722 56 V1504 Q722 1560 666 1560 H56 Q0 1560 0 1504 V56 Q0 0 56 0Z"/></svg>
+<div id="marks"></div>
+<div id="plan" style="position:absolute;left:90px;width:900px;top:900px;z-index:7">
+ <div class="pl" id="pl1"><b>1</b><div>Картаны қосу<small>тек бір рет</small></div></div>
+ <div class="pl" id="pl2"><b>2</b><div>Ақша шығару<small>қанша рет болса да, қайта қоспай</small></div></div></div>
+<div id="badge"><div>✓ Кез келген банктің картасы<small>Kaspi · Halyk · Forte · Jusan · Freedom және т.б.</small></div></div>
+<div id="top"></div>
+<div id="caps" style="position:absolute;inset:0;z-index:12;pointer-events:none"></div>
+<div id="endc"><div class="ok">✓</div><h1>Дайын! Ақша<br>картаңызда</h1><p>Жоғалтпау үшін сақтап қойыңыз</p><div class="ge"><span><img src="assets/ge_mark.svg" style="width:60px;height:60px"/></span>Green Express</div></div>
+<audio id="vo" src="assets/mix.wav" data-start="0" data-duration="69.67" data-track-index="10" data-volume="1"></audio>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+const M=document.getElementById('marks'), C=document.getElementById('caps');
+const CAMEL=['#phone','#bezel','#shadow','#marks','#badge'];
+CAMEL.forEach(id=>{const e=document.querySelector(id); const r={l:e.offsetLeft,t:e.offsetTop}; gsap.set(e,{transformOrigin:(540-r.l)+'px '+(960-r.t)+'px'});});
+function cam(z,dy,t,d){ if(d===0) gsap.set(CAMEL,{scale:z,y:dy}); else tl.to(CAMEL,{scale:z,y:dy,duration:d,ease:'power2.inOut'},t); }
+const ARROW='<svg viewBox="0 0 96 112" width="96" height="112"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset="1" stop-color="#FFC21A"/></linearGradient></defs><path d="M37 6 H59 A7 7 0 0 1 66 13 V52 H80 A6 6 0 0 1 84.3 62.2 L52.3 97.2 A6 6 0 0 1 43.7 97.2 L11.7 62.2 A6 6 0 0 1 16 52 H30 V13 A7 7 0 0 1 37 6Z" fill="url(#ag)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>';
+function hl(i,x,y,w,h,t0,t1,tap,up){
+  const d=document.createElement('div'); d.className='hl'; d.style.cssText=`left:${x-8}px;top:${y-8}px;width:${w+16}px;height:${h+16}px`; M.appendChild(d);
+  tl.fromTo(d,{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.3,ease:'back.out(2)'},t0);
+  tl.to(d,{scale:1.04,duration:.45,yoyo:true,repeat:Math.max(0,Math.floor((t1-t0-.6)/.45)),ease:'sine.inOut'},t0+.3);
+  tl.to(d,{opacity:0,duration:.2},t1);
+  if(tap){
+    const a=document.createElement('div'); a.className='ar'; a.innerHTML=ARROW; M.appendChild(a);
+    const cx=x+w/2-48; const ay= up? y-120 : y+h+10;
+    a.style.left=cx+'px'; a.style.top=ay+'px'; if(!up) a.style.transform='rotate(180deg)';
+    const ta=Math.max(t0,t1-1.4);
+    tl.fromTo(a,{opacity:0,y:up?-40:40},{opacity:1,y:0,duration:.35,ease:'back.out(2)'},ta);
+    tl.to(a,{y:up?14:-14,duration:.3,yoyo:true,repeat:1,ease:'sine.inOut'},ta+.4);
+    tl.to(a,{opacity:0,duration:.15},t1);
+    const r=document.createElement('div'); r.className='rip'; r.style.left=(x+w/2)+'px'; r.style.top=(y+h/2)+'px'; M.appendChild(r);
+    tl.fromTo(r,{opacity:0,scale:1.35},{opacity:1,scale:.8,duration:.2,ease:'power2.out',immediateRender:false},t1-.32); tl.to(r,{opacity:0,scale:1.6,duration:.35,ease:'power2.out'},t1-.1);
+  }
+}
+function cap(i,a,b,part,txt,fs){
+  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><img src="assets/ge_mark.svg" style="width:34px;height:34px;vertical-align:-8px;margin-right:12px;background:#fff;border-radius:9px;padding:2px"/>${part}</div><div class="txt" style="font-size:${fs}px">${txt}</div>`; C.appendChild(d);
+  if(i===0) d.style.top='110px';
+  tl.fromTo(d,{opacity:0,y:24},{opacity:1,y:0,duration:.3,ease:'power2.out'},a);
+  tl.to(d,{opacity:0,y:-12,duration:.2,ease:'power2.in'},b);
+}
+hl(0,208.25,700.75,536.25,102.375,0.8,4.6,false,false);
+hl(1,242.375,812.875,595.969,88.969,2.4,4.6,false,false);
+hl(2,764.0,1723.281,134.062,119.438,13.267,14.817,true,true);
+hl(3,209.469,1023.719,659.344,123.094,15.3,18.05,true,false);
+hl(4,421.531,1731.812,236.438,78.0,18.6,19.85,true,true);
+hl(5,209.469,561.812,661.781,115.781,20.433,21.683,true,false);
+hl(6,260.656,843.344,561.844,366.844,22.633,25.633,false,false);
+hl(7,336.219,1247.969,407.062,76.781,25.633,29.033,true,false);
+hl(8,209.469,1110.25,664.219,131.625,30.467,32.267,false,false);
+hl(9,209.469,1266.25,664.219,87.75,32.267,34.167,true,false);
+hl(10,264.312,973.75,554.531,68.25,34.567,36.067,false,false);
+hl(11,220.438,1778.125,638.625,82.875,36.167,37.317,true,true);
+hl(12,203.375,662.969,672.75,121.875,37.567,39.967,false,false);
+hl(13,208.25,700.75,536.25,102.375,41.567,44.267,false,false);
+hl(14,242.375,812.875,595.969,88.969,44.267,47.067,true,false);
+hl(15,219.219,581.312,639.844,120.656,47.167,49.267,false,false);
+hl(16,219.219,772.656,639.844,112.125,49.267,50.267,false,false);
+hl(17,207.031,970.094,663.0,88.969,50.067,51.017,true,false);
+hl(18,215.562,1713.531,648.375,88.969,51.267,53.717,true,true);
+hl(19,209.469,742.188,664.219,158.438,54.367,59.467,false,false);
+hl(20,252.125,547.188,575.25,286.406,59.567,61.267,false,false);
+hl(21,188.75,403.375,704.438,126.75,61.467,64.867,false,false);
+cap(0,0,11.817,"AlgaPay · нұсқаулық","Шығару қолжетімді.<br>Әрі қарай не істейміз?",65);
+cap(1,12.047,18.35,"1-бөлім · картаны қосу","Профиль<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Мои счета",66);
+cap(2,18.58,21.483,"1-бөлім · картаны қосу","Добавить<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Банковская карта",53);
+cap(3,21.713,29.117,"1-бөлім · картаны қосу","Карта деректері<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Сохранить",53);
+cap(4,29.347,34.117,"1-бөлім · картаны қосу","СМС коды<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Подтвердить",65);
+cap(5,34.347,39.617,"1-бөлім · картаны қосу","✓ Карта қосылды",66);
+cap(6,39.847,47.017,"2-бөлім · ақша шығару","Получить оплату",66);
+cap(7,47.247,50.917,"2-бөлім · ақша шығару","Сома мен карта<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Подтвердить",51);
+cap(8,51.147,59.117,"2-бөлім · ақша шығару","Подписать<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>СМС коды",66);
+cap(9,59.347,66.02,"2-бөлім · ақша шығару","✓ Ақша картада",66);
+cam(1.15,50.484,0,0);
+cam(1.0,-233.125,11.817,.6);
+cam(1.0,-453.0,12.817,.6);
+cam(1.1,18.719,14.75,.6);
+cam(1.0,-440.812,18.35,.6);
+cam(1.15,102.609,20.083,.6);
+cam(1.2,-85.0,21.483,.6);
+cam(1.2,-289.75,29.117,.6);
+cam(1.2,-18.0,34.117,.6);
+cam(1.0,-499.562,35.617,.6);
+cam(1.25,142.734,37.217,.6);
+cam(1.25,86.562,39.617,.6);
+cam(1.25,86.094,47.017,.6);
+cam(1.0,-433.75,50.917,.6);
+cam(1.2,19.75,53.917,.6);
+cam(1.15,152.531,59.117,.6);
+cam(1.15,232.687,61.117,.6);
+tl.fromTo('#pl1',{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},4.7);
+tl.fromTo('#pl2',{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},7.3);
+tl.to(['#pl1','#pl2'],{opacity:0,duration:.3},11.917);
+tl.fromTo('#badge',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},22.233);
+tl.to('#badge',{opacity:0,duration:.25},25.633);
+tl.fromTo('#endc',{opacity:0},{opacity:1,duration:.4},66.47);
+tl.from('#endc .ok',{scale:0,duration:.45,ease:'back.out(2.5)'},66.57);
+tl.from(['#endc h1','#endc p','#endc .ge'],{opacity:0,y:30,duration:.35,stagger:.15},66.72);
+tl.set({},{},69.67);
+window.__timelines['main']=tl;
+</script></body></html>

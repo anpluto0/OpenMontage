@@ -2,9 +2,31 @@
 """Собирает hyperframes/index.html и audio/cues.json из edit/out/timeline.json."""
 import json, subprocess
 from pathlib import Path
+import sys
 P = Path(__file__).parent
-TL = json.load(open(P/"edit/out/timeline.json")); S = {s["id"]: s for s in TL["segments"]}
+LANG = sys.argv[1] if len(sys.argv) > 1 else "ru"
+SFX = "" if LANG == "ru" else "_" + LANG
+HF = P/("hyperframes" + SFX)
+STR = {
+ "ru": dict(title="AlgaPay · как вывести деньги", p0="AlgaPay · инструкция", p1="Часть 1 · привязка карты", p2="Часть 2 · вывод денег",
+   hook="Вывод доступен.<br>Что дальше?", c1="Профиль → Мои счета", c2="Добавить → Банковская карта", c3="Данные карты → Сохранить",
+   c4="Код из СМС → Подтвердить", c5="✓ Карта привязана", c6="Получить оплату", c7="Сумма и карта → Подтвердить",
+   c8="Подписать → код из СМС", c9="✓ Деньги на карте",
+   pl1="Привязать карту", pl1s="только один раз", pl2="Выводить деньги", pl2s="сколько угодно раз, без повторной привязки",
+   badge="✓ Карта любого банка", badges="Kaspi · Halyk · Forte · Jusan · Freedom и другие",
+   end1="Готово! Деньги<br>на вашей карте", end2="Сохраните, чтобы не потерять"),
+ "kz": dict(title="AlgaPay · ақшаны қалай шығару", p0="AlgaPay · нұсқаулық", p1="1-бөлім · картаны қосу", p2="2-бөлім · ақша шығару",
+   hook="Шығару қолжетімді.<br>Әрі қарай не істейміз?", c1="Профиль → Мои счета", c2="Добавить → Банковская карта", c3="Карта деректері → Сохранить",
+   c4="СМС коды → Подтвердить", c5="✓ Карта қосылды", c6="Получить оплату", c7="Сома мен карта → Подтвердить",
+   c8="Подписать → СМС коды", c9="✓ Ақша картада",
+   pl1="Картаны қосу", pl1s="тек бір рет", pl2="Ақша шығару", pl2s="қанша рет болса да, қайта қоспай",
+   badge="✓ Кез келген банктің картасы", badges="Kaspi · Halyk · Forte · Jusan · Freedom және т.б.",
+   end1="Дайын! Ақша<br>картаңызда", end2="Жоғалтпау үшін сақтап қойыңыз"),
+}[LANG]
+TL = json.load(open(P/("edit/out" + SFX)/"timeline.json")); S = {s["id"]: s for s in TL["segments"]}
 END = round(TL["total"], 2)
+BASE = {s["id"]: s for s in json.load(open(P/"edit/out/timeline.json"))["segments"]}   # RU — под неё размечены HL/CAM
+SH = {k: S[k]["hold_start"] - BASE[k]["hold_start"] for k in S}
 K = 1560/1280; PX, PY = round(540-592*K/2), 340          # телефон на экране
 def scr(x, y): return PX + x*K, PY + y*K
 # камера: сегмент → [(сек от начала сегмента, масштаб, y точки записи, куда её поставить на экране)]
@@ -31,25 +53,25 @@ HL = [
  ("done", (60,170,472,235), .3, 2.0, None), ("done", (8,52,578,104), 2.2, 5.6, None),
 ]
 CAP = [  # (с, по, подзаголовок-часть, текст)
- (0, S["hook"]["end"], "AlgaPay · инструкция", "Вывод доступен.<br>Что дальше?"),
- (S["prof"]["start"], S["acc"]["end"], "Часть 1 · привязка карты", "Профиль → Мои счета"),
- (S["add"]["start"], S["card"]["end"], "Часть 1 · привязка карты", "Добавить → Банковская карта"),
- (S["form"]["start"], S["form"]["end"], "Часть 1 · привязка карты", "Данные карты → Сохранить"),
- (S["kaspi"]["start"], S["kaspi"]["end"], "Часть 1 · привязка карты", "Код из СМС → Подтвердить"),
- (S["forte"]["start"], S["mine"]["end"], "Часть 1 · привязка карты", "✓ Карта привязана"),
- (S["home"]["start"], S["home"]["end"], "Часть 2 · вывод денег", "Получить оплату"),
- (S["wd"]["start"], S["wd"]["end"], "Часть 2 · вывод денег", "Сумма и карта → Подтвердить"),
- (S["sign"]["start"], S["sign"]["end"], "Часть 2 · вывод денег", "Подписать → код из СМС"),
- (S["done"]["start"], END-3.2, "Часть 2 · вывод денег", "✓ Деньги на карте"),
+ (0, S["hook"]["end"], STR["p0"], STR["hook"]),
+ (S["prof"]["start"], S["acc"]["end"], STR["p1"], STR["c1"]),
+ (S["add"]["start"], S["card"]["end"], STR["p1"], STR["c2"]),
+ (S["form"]["start"], S["form"]["end"], STR["p1"], STR["c3"]),
+ (S["kaspi"]["start"], S["kaspi"]["end"], STR["p1"], STR["c4"]),
+ (S["forte"]["start"], S["mine"]["end"], STR["p1"], STR["c5"]),
+ (S["home"]["start"], S["home"]["end"], STR["p2"], STR["c6"]),
+ (S["wd"]["start"], S["wd"]["end"], STR["p2"], STR["c7"]),
+ (S["sign"]["start"], S["sign"]["end"], STR["p2"], STR["c8"]),
+ (S["done"]["start"], END-3.2, STR["p2"], STR["c9"]),
 ]
 ENDCARD = END - 3.2
 VO = {"T1": .3, "T2": S["prof"]["start"]+.4, "T3": S["add"]["start"]-.35, "T4": S["form"]["start"]+.85,
       "T5": S["kaspi"]["start"]+.2, "T6": S["mine"]["start"]+.1, "T7": S["home"]["start"]+.3, "T8": S["wd"]["start"]+.2,
       "T9": S["sign"]["start"]+.8, "T10": S["done"]["start"]+.8, "T11": ENDCARD+.35}
 # ---------- аудио ----------
-cfg = json.load(open(P/"audio/cues.json")); cfg["duration"] = END
+cfg = json.load(open(P/("audio/cues" + SFX + ".json"))); cfg["duration"] = END
 for ln in cfg["lines"]: ln["start"] = round(VO[ln["id"]], 2); ln.setdefault("gain_db", 0)
-taps = [S[h[0]]["start"] + h[4] - .12 for h in HL if h[4] is not None]
+taps = [S[h[0]]["start"] + h[4] + SH[h[0]] - .12 for h in HL if h[4] is not None]
 sfx = [dict(file="pop", at=round(t, 2), gain_db=-19) for t in taps]
 sfx += [dict(file="whoosh-short", at=round(S[k]["start"], 2), gain_db=-22) for k in ("prof", "home")]
 sfx += [dict(file="chime", at=round(S["mine"]["start"]+.45, 2), gain_db=-19),
@@ -60,7 +82,7 @@ cfg["sfx_peak_db"] = {"chime": -9.3, "coin_collect": -4.4, "notification": -2.7,
 cfg["sfx_lowpass"] = 7000
 cfg["music"] = {"file": "music/bgm.mp3", "gain_db": -19, "fade_out_at": END-1.5, "duck": {"threshold": .02, "ratio": 6, "attack": 15, "release": 350}}
 cfg["master"] = {"lufs": -14, "true_peak": -1.5}
-json.dump(cfg, open(P/"audio/cues.json", "w"), ensure_ascii=False, indent=1)
+json.dump(cfg, open(P/("audio/cues" + SFX + ".json"), "w"), ensure_ascii=False, indent=1)
 # ---------- HTML ----------
 js = []
 def T(x): return round(x, 3)
@@ -71,7 +93,8 @@ def capfmt(txt):
     fs = min(66, int(860 / (longest * 0.6)))
     return fs, txt.replace(" → ", SEP)
 for i, (sid, (x, y, w, h), a, b, tap) in enumerate(HL):
-    s = S[sid]; t0 = s["start"] + a; t1 = s["start"] + b
+    s = S[sid]; d0 = SH[sid]; a = a + (d0 if a > 0 else 0); b += d0; tap = None if tap is None else tap + d0
+    t0 = s["start"] + a; t1 = s["start"] + b
     X, Y = scr(x, y); W, Hh = w*K, h*K
     up = (y + h/2) > 900            # стрелка сверху, указывает вниз
     js.append(f"hl({i},{T(X)},{T(Y)},{T(W)},{T(Hh)},{T(t0)},{T(t1)},{'true' if tap is not None else 'false'},{'true' if up else 'false'});")
@@ -81,6 +104,7 @@ for i, (a, b, part, txt) in enumerate(CAP):
 cam = []
 for s in TL["segments"]:
     for rel, z, fy, yt in CAM[s["id"]]:
+        rel = rel + (SH[s["id"]] if rel > 0 else 0)
         qy = PY + fy*K; dy = yt - 960 - z*(qy - 960)
         t = s["start"] + rel
         if t < .05: cam.append(f"cam({z},{T(dy)},0,0);")
@@ -88,12 +112,14 @@ for s in TL["segments"]:
 badge_t0, badge_t1 = S["form"]["start"]+.6, S["form"]["end"]-.1
 html = f"""<!doctype html>
 <html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
-<title>AlgaPay · как вывести деньги</title>
+<title>{STR["title"]}</title>
 <script src="vendor/gsap.min.js"></script>
 <style>
 @font-face{{font-family:Onest;font-weight:800;src:url(assets/onest-cyrillic-800-normal.woff2);unicode-range:U+0400-045F,U+2116}}
 @font-face{{font-family:Onest;font-weight:800;src:url(assets/onest-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2010-2027,U+2192,U+2713,U+00B7,U+00AB,U+00BB,U+20B8}}
 @font-face{{font-family:Onest;font-weight:500;src:url(assets/onest-cyrillic-400-normal.woff2);unicode-range:U+0400-045F}}
+@font-face{{font-family:Onest;font-weight:800;src:url(assets/onest-cyrillic-ext-800-normal.woff2);unicode-range:U+0460-052F}}
+@font-face{{font-family:Onest;font-weight:500;src:url(assets/onest-cyrillic-ext-400-normal.woff2);unicode-range:U+0460-052F}}
 @font-face{{font-family:Onest;font-weight:500;src:url(assets/onest-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2010-2027,U+2192,U+00B7}}
 :root{{--g1:#0E3A22;--g2:#1C6B3A;--yel:#FFD54A;--white:#fff;--ink:#14161B}}
 html,body{{margin:0;background:var(--g1)}}
@@ -132,12 +158,12 @@ html,body{{margin:0;background:var(--g1)}}
 <svg id="bezel" viewBox="0 0 {round(592*K)} {round(1280*K)}"><path fill-rule="evenodd" fill="#0A0C10" d="M56 -14 H{round(592*K)-56} A70 70 0 0 1 {round(592*K)+14} 56 V{round(1280*K)-56} A70 70 0 0 1 {round(592*K)-56} {round(1280*K)+14} H56 A70 70 0 0 1 -14 {round(1280*K)-56} V56 A70 70 0 0 1 56 -14Z M56 0 H{round(592*K)-56} Q{round(592*K)} 0 {round(592*K)} 56 V{round(1280*K)-56} Q{round(592*K)} {round(1280*K)} {round(592*K)-56} {round(1280*K)} H56 Q0 {round(1280*K)} 0 {round(1280*K)-56} V56 Q0 0 56 0Z"/></svg>
 <div id="marks"></div>
 <div id="plan" style="position:absolute;left:90px;width:900px;top:900px;z-index:7">
- <div class="pl" id="pl1"><b>1</b><div>Привязать карту<small>только один раз</small></div></div>
- <div class="pl" id="pl2"><b>2</b><div>Выводить деньги<small>сколько угодно раз, без повторной привязки</small></div></div></div>
-<div id="badge"><div>✓ Карта любого банка<small>Kaspi · Halyk · Forte · Jusan · Freedom и другие</small></div></div>
+ <div class="pl" id="pl1"><b>1</b><div>{STR["pl1"]}<small>{STR["pl1s"]}</small></div></div>
+ <div class="pl" id="pl2"><b>2</b><div>{STR["pl2"]}<small>{STR["pl2s"]}</small></div></div></div>
+<div id="badge"><div>{STR["badge"]}<small>{STR["badges"]}</small></div></div>
 <div id="top"></div>
 <div id="caps" style="position:absolute;inset:0;z-index:12;pointer-events:none"></div>
-<div id="endc"><div class="ok">✓</div><h1>Готово! Деньги<br>на вашей карте</h1><p>Сохраните, чтобы не потерять</p><div class="ge"><span><img src="assets/ge_mark.svg" style="width:60px;height:60px"/></span>Green Express</div></div>
+<div id="endc"><div class="ok">✓</div><h1>{STR["end1"]}</h1><p>{STR["end2"]}</p><div class="ge"><span><img src="assets/ge_mark.svg" style="width:60px;height:60px"/></span>Green Express</div></div>
 <audio id="vo" src="assets/mix.wav" data-start="0" data-duration="{END}" data-track-index="10" data-volume="1"></audio>
 </div>
 <script>
@@ -184,6 +210,6 @@ tl.from(['#endc h1','#endc p','#endc .ge'],{{opacity:0,y:30,duration:.35,stagger
 tl.set({{}},{{}},{END});
 window.__timelines['main']=tl;
 </script></body></html>"""
-(P/"hyperframes/index.html").write_text(html)
+HF.mkdir(exist_ok=True); (HF/"index.html").write_text(html)
 print("END", END, "taps", [round(t,2) for t in taps])
 print({k: round(v,2) for k, v in VO.items()})

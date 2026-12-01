@@ -5,6 +5,7 @@
 import json, subprocess, sys
 from pathlib import Path
 U = Path(sys.argv[1]); OUT = Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
+OVR = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}   # {"id": {"hs":..,"he":..}} — паузы под другую озвучку
 SRC = {"A": U/"d3927353-IMG_2068.MP4", "B": U/"5cd97d40-IMG_2069.MP4", "C": U/"19c2bb6d-IMG_2070.MP4"}
 CO = (20, 66, 490, 104)            # строка компании + БИН
 XF = 0.3                            # кроссфейд между сегментами
@@ -44,6 +45,7 @@ def blurchain(boxes, lbl, src, a):
         parts.append(f"[{cur}][f{j}]overlay={x}:{y}:shortest=1:enable='between(t,{t0},{t1})'[n{j}]"); cur = f"n{j}"
     if not parts: parts.append(f"[{lbl}]null[o]"); cur = "o"
     return extra, ";".join(parts), cur
+for _s in SEG: _s.update(OVR.get(_s["id"], {}))
 tl, t = [], 0.0
 files = []
 for i, s in enumerate(SEG):

@@ -1,0 +1,194 @@
+{
+ "_doc": "Туториал AlgaPay: вывод денег (KZ).",
+ "duration": 69.67,
+ "voice": {
+  "provider": "elevenlabs",
+  "voice_id": "wbGUrCE6cHpRbU9idaMy",
+  "voice_name": "Adi",
+  "model_id": "eleven_v4",
+  "language_code": "kk",
+  "stability": 0.7,
+  "similarity_boost": 0.8,
+  "seed": 7,
+  "atempo": 1.07
+ },
+ "lines": [
+  {
+   "id": "T1",
+   "text": "Алға Пэй-де ақша шығару қолжетімді, бірақ әрі қарай не істеу керегін білмейсіз бе? Алдымен картаны бір рет қосыңыз. Кейін ақшаны еркін шығара бересіз, картаны әр жолы қосудың қажеті жоқ.",
+   "file": "vo_kz/T1.wav",
+   "start": 0.3,
+   "gain_db": 0
+  },
+  {
+   "id": "T2",
+   "text": "Картаны қосудан бастайық. Профильді ашып, «Мои счета» дегенді басыңыз.",
+   "file": "vo_kz/T2.wav",
+   "start": 12.37,
+   "gain_db": 0
+  },
+  {
+   "id": "T3",
+   "text": "«Добавить», сосын «Банковская карта» дегенді басыңыз.",
+   "file": "vo_kz/T3.wav",
+   "start": 18.15,
+   "gain_db": 0
+  },
+  {
+   "id": "T4",
+   "text": "Кез келген банктің картасы жарайды. Карта деректерін толтырып, «Сохранить» батырмасын басыңыз.",
+   "file": "vo_kz/T4.wav",
+   "start": 22.48,
+   "gain_db": 0
+  },
+  {
+   "id": "T5",
+   "text": "Банк эс-эм-эс арқылы код жібереді. Кодты енгізіп, растаңыз.",
+   "file": "vo_kz/T5.wav",
+   "start": 29.47,
+   "gain_db": 0
+  },
+  {
+   "id": "T6",
+   "text": "Дайын, карта қосылды.",
+   "file": "vo_kz/T6.wav",
+   "start": 37.47,
+   "gain_db": 0
+  },
+  {
+   "id": "T7",
+   "text": "Енді ақша шығарамыз. Басты бетте қолжетімді сома тұр. «Получить оплату» батырмасын басыңыз.",
+   "file": "vo_kz/T7.wav",
+   "start": 40.07,
+   "gain_db": 0
+  },
+  {
+   "id": "T8",
+   "text": "Сома мен картаны тексеріп, «Подтвердить» батырмасын басыңыз.",
+   "file": "vo_kz/T8.wav",
+   "start": 47.37,
+   "gain_db": 0
+  },
+  {
+   "id": "T9",
+   "text": "Өтініш ашылады. «Подписать» батырмасын басып, эс-эм-эс кодын енгізіңіз.",
+   "file": "vo_kz/T9.wav",
+   "start": 51.87,
+   "gain_db": 0
+  },
+  {
+   "id": "T10",
+   "text": "Өтінім өңделуде. Бірнеше секундтан кейін ақша картаңызда.",
+   "file": "vo_kz/T10.wav",
+   "start": 60.07,
+   "gain_db": 0
+  },
+  {
+   "id": "T11",
+   "text": "Жоғалтып алмау үшін видеоны сақтап қойыңыз.",
+   "file": "vo_kz/T11.wav",
+   "start": 66.82,
+   "gain_db": 0
+  }
+ ],
+ "sfx": [
+  {
+   "file": "pop",
+   "at": 14.7,
+   "gain_db": -19
+  },
+  {
+   "file": "pop",
+   "at": 17.93,
+   "gain_db": -19
+  },
+  {
+   "file": "pop",
+   "at": 19.73,
+   "gain_db": -19
+  },
+  {
+   "file": "pop",
+   "at": 21.56,
+   "gain_db": -19
+  },
+  {
+   "file": "pop",
+   "at": 28.91,
+   "gain_db": -19
+  },
+  {
+   "file": "pop",
+   "at": 34.05,
+   "gain_db": -19
+  },
+  {
+   "file": "pop",
+   "at": 37.2,
+   "gain_db": -19
+  },
+  {
+   "file": "pop",
+   "at": 46.95,
+   "gain_db": -19
+  },
+  {
+   "file": "pop",
+   "at": 50.9,
+   "gain_db": -19
+  },
+  {
+   "file": "pop",
+   "at": 53.6,
+   "gain_db": -19
+  },
+  {
+   "file": "whoosh-short",
+   "at": 11.97,
+   "gain_db": -22
+  },
+  {
+   "file": "whoosh-short",
+   "at": 39.77,
+   "gain_db": -22
+  },
+  {
+   "file": "chime",
+   "at": 37.82,
+   "gain_db": -19
+  },
+  {
+   "file": "notification",
+   "at": 61.27,
+   "gain_db": -17
+  },
+  {
+   "file": "chime",
+   "at": 66.62,
+   "gain_db": -22
+  }
+ ],
+ "sfx_peak_db": {
+  "chime": -9.3,
+  "coin_collect": -4.4,
+  "notification": -2.7,
+  "pop": -3.2,
+  "whoosh-short": -2.1
+ },
+ "sfx_lowpass": 7000,
+ "music": {
+  "file": "music/bgm.mp3",
+  "gain_db": -19,
+  "fade_out_at": 68.17,
+  "duck": {
+   "threshold": 0.02,
+   "ratio": 6,
+   "attack": 15,
+   "release": 350
+  }
+ },
+ "master": {
+  "lufs": -14,
+  "true_peak": -1.5
+ }
+}
