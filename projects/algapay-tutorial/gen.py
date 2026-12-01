@@ -99,7 +99,7 @@ html = f"""<!doctype html>
 html,body{{margin:0;background:var(--g1)}}
 #root{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Onest,sans-serif;background:radial-gradient(120% 70% at 50% 35%,#24804A 0%,var(--g2) 40%,var(--g1) 100%)}}
 .abs{{position:absolute}}
-#phone{{position:absolute;left:{PX}px;top:{PY}px;width:{round(592*K)}px;height:{round(1280*K)}px;z-index:2}}
+#phone{{position:absolute;left:{PX}px;top:{PY}px;width:{round(592*K)}px;height:{round(1280*K)}px;z-index:2;clip-path:inset(2px round 54px);object-fit:fill}}
 #bezel,#marks{{position:absolute;left:{PX}px;top:{PY}px;width:{round(592*K)}px;height:{round(1280*K)}px;pointer-events:none}}
 #bezel{{z-index:3}} #marks{{z-index:4;left:0;top:0;width:1080px;height:1920px}}
 #shadow{{position:absolute;left:{PX-14}px;top:{PY-14}px;width:{round(592*K)+28}px;height:{round(1280*K)+28}px;border-radius:70px;background:#0A0C10;box-shadow:0 40px 90px rgba(0,0,0,.45);z-index:1}}
@@ -129,7 +129,7 @@ html,body{{margin:0;background:var(--g1)}}
 <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="{END}">
 <div id="shadow"></div>
 <video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="{END}" data-track-index="0" muted playsinline></video>
-<svg id="bezel" viewBox="0 0 {round(592*K)} {round(1280*K)}"><path fill-rule="evenodd" fill="#0A0C10" d="M-20 -20 H{round(592*K)+20} V{round(1280*K)+20} H-20Z M56 0 H{round(592*K)-56} Q{round(592*K)} 0 {round(592*K)} 56 V{round(1280*K)-56} Q{round(592*K)} {round(1280*K)} {round(592*K)-56} {round(1280*K)} H56 Q0 {round(1280*K)} 0 {round(1280*K)-56} V56 Q0 0 56 0Z"/></svg>
+<svg id="bezel" viewBox="0 0 {round(592*K)} {round(1280*K)}"><path fill-rule="evenodd" fill="#0A0C10" d="M56 -14 H{round(592*K)-56} A70 70 0 0 1 {round(592*K)+14} 56 V{round(1280*K)-56} A70 70 0 0 1 {round(592*K)-56} {round(1280*K)+14} H56 A70 70 0 0 1 -14 {round(1280*K)-56} V56 A70 70 0 0 1 56 -14Z M56 0 H{round(592*K)-56} Q{round(592*K)} 0 {round(592*K)} 56 V{round(1280*K)-56} Q{round(592*K)} {round(1280*K)} {round(592*K)-56} {round(1280*K)} H56 Q0 {round(1280*K)} 0 {round(1280*K)-56} V56 Q0 0 56 0Z"/></svg>
 <div id="marks"></div>
 <div id="plan" style="position:absolute;left:90px;width:900px;top:900px;z-index:7">
  <div class="pl" id="pl1"><b>1</b><div>Привязать карту<small>только один раз</small></div></div>

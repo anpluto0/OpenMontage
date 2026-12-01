@@ -11,7 +11,7 @@
 html,body{margin:0;background:var(--g1)}
 #root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Onest,sans-serif;background:radial-gradient(120% 70% at 50% 35%,#24804A 0%,var(--g2) 40%,var(--g1) 100%)}
 .abs{position:absolute}
-#phone{position:absolute;left:179px;top:340px;width:722px;height:1560px;z-index:2}
+#phone{position:absolute;left:179px;top:340px;width:722px;height:1560px;z-index:2;clip-path:inset(2px round 54px);object-fit:fill}
 #bezel,#marks{position:absolute;left:179px;top:340px;width:722px;height:1560px;pointer-events:none}
 #bezel{z-index:3} #marks{z-index:4;left:0;top:0;width:1080px;height:1920px}
 #shadow{position:absolute;left:165px;top:326px;width:750px;height:1588px;border-radius:70px;background:#0A0C10;box-shadow:0 40px 90px rgba(0,0,0,.45);z-index:1}
@@ -41,7 +41,7 @@ html,body{margin:0;background:var(--g1)}
 <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="64.37">
 <div id="shadow"></div>
 <video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="64.37" data-track-index="0" muted playsinline></video>
-<svg id="bezel" viewBox="0 0 722 1560"><path fill-rule="evenodd" fill="#0A0C10" d="M-20 -20 H742 V1580 H-20Z M56 0 H666 Q722 0 722 56 V1504 Q722 1560 666 1560 H56 Q0 1560 0 1504 V56 Q0 0 56 0Z"/></svg>
+<svg id="bezel" viewBox="0 0 722 1560"><path fill-rule="evenodd" fill="#0A0C10" d="M56 -14 H666 A70 70 0 0 1 736 56 V1504 A70 70 0 0 1 666 1574 H56 A70 70 0 0 1 -14 1504 V56 A70 70 0 0 1 56 -14Z M56 0 H666 Q722 0 722 56 V1504 Q722 1560 666 1560 H56 Q0 1560 0 1504 V56 Q0 0 56 0Z"/></svg>
 <div id="marks"></div>
 <div id="plan" style="position:absolute;left:90px;width:900px;top:900px;z-index:7">
  <div class="pl" id="pl1"><b>1</b><div>Привязать карту<small>только один раз</small></div></div>
