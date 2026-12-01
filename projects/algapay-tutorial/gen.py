@@ -52,10 +52,9 @@ for ln in cfg["lines"]: ln["start"] = round(VO[ln["id"]], 2); ln.setdefault("gai
 taps = [S[h[0]]["start"] + h[4] - .12 for h in HL if h[4] is not None]
 sfx = [dict(file="pop", at=round(t, 2), gain_db=-19) for t in taps]
 sfx += [dict(file="whoosh-short", at=round(S[k]["start"], 2), gain_db=-22) for k in ("prof", "home")]
-sfx += [dict(file="chime", at=round(S["mine"]["start"]+.1, 2), gain_db=-16, max=1.6),
-        dict(file="notification", at=round(S["done"]["start"]+2.1, 2), gain_db=-18, max=1.2),
-        dict(file="coin_collect", at=round(S["done"]["start"]+2.35, 2), gain_db=-18, max=1.2),
-        dict(file="chime", at=round(ENDCARD+.1, 2), gain_db=-19, max=1.6)]
+sfx += [dict(file="chime", at=round(S["mine"]["start"]+.45, 2), gain_db=-19),
+        dict(file="notification", at=round(S["done"]["start"]+2.0, 2), gain_db=-17),
+        dict(file="chime", at=round(ENDCARD+.15, 2), gain_db=-22)]
 cfg["sfx"] = sfx
 cfg["sfx_peak_db"] = {"chime": -9.3, "coin_collect": -4.4, "notification": -2.7, "pop": -3.2, "whoosh-short": -2.1}
 cfg["sfx_lowpass"] = 7000

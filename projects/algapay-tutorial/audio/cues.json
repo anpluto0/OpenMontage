@@ -154,27 +154,18 @@
   },
   {
    "file": "chime",
-   "at": 34.87,
-   "gain_db": -16,
-   "max": 1.6
+   "at": 35.22,
+   "gain_db": -19
   },
   {
    "file": "notification",
-   "at": 56.87,
-   "gain_db": -18,
-   "max": 1.2
-  },
-  {
-   "file": "coin_collect",
-   "at": 57.12,
-   "gain_db": -18,
-   "max": 1.2
+   "at": 56.77,
+   "gain_db": -17
   },
   {
    "file": "chime",
-   "at": 61.27,
-   "gain_db": -19,
-   "max": 1.6
+   "at": 61.32,
+   "gain_db": -22
   }
  ],
  "sfx_peak_db": {
