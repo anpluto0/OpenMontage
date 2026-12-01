@@ -25,7 +25,7 @@ for i, ln in enumerate(lines):
     if not r.success:
         sys.exit(f"{ln['id']}: {r.error}")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(mp3), "-af",
-        "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur=0.05",
+        f"silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo={ln.get('atempo', v.get('atempo', 1.0))},apad=pad_dur=0.05",
         "-ar", "44100", "-ac", "1", str(wav)], check=True)
     dur = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(wav)], capture_output=True, text=True).stdout.strip()
     print(f"{ln['id']}: {wav} ({dur} s) — проверьте, что start + длительность не наезжает на следующую реплику")

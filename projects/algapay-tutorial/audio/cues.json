@@ -1,15 +1,16 @@
 {
  "_doc": "Туториал AlgaPay: вывод денег (RU). start выставляется после монтажа.",
- "duration": 67.83,
+ "duration": 64.37,
  "voice": {
   "provider": "elevenlabs",
   "voice_id": "wbGUrCE6cHpRbU9idaMy",
   "voice_name": "Adi",
   "model_id": "eleven_v4",
   "language_code": "ru",
-  "stability": 0.5,
+  "stability": 0.7,
   "similarity_boost": 0.8,
-  "seed": 7
+  "seed": 7,
+  "atempo": 1.07
  },
  "lines": [
   {
@@ -23,155 +24,155 @@
    "id": "T2",
    "text": "Начнём с привязки. Откройте профиль и выберите «Мои счета».",
    "file": "vo/T2.wav",
-   "start": 11.17,
+   "start": 10.77,
    "gain_db": 0
   },
   {
    "id": "T3",
    "text": "Нажмите «Добавить», затем «Банковская карта».",
    "file": "vo/T3.wav",
-   "start": 17.55,
+   "start": 16.55,
    "gain_db": 0
   },
   {
    "id": "T4",
-   "text": "Подойдёт карта любого банка. Введите номер карты, имя владельца, срок действия и CVV, и нажмите «Сохранить».",
+   "text": "Подойдёт карта любого банка. Заполните данные карты и нажмите «Сохранить».",
    "file": "vo/T4.wav",
-   "start": 21.28,
+   "start": 20.88,
    "gain_db": 0
   },
   {
    "id": "T5",
    "text": "Банк пришлёт код в эс-эм-эс. Введите его и подтвердите.",
    "file": "vo/T5.wav",
-   "start": 31.17,
+   "start": 27.87,
    "gain_db": 0
   },
   {
    "id": "T6",
    "text": "Готово, карта привязана.",
    "file": "vo/T6.wav",
-   "start": 38.17,
+   "start": 34.87,
    "gain_db": 0
   },
   {
    "id": "T7",
    "text": "Теперь сам вывод. На главной видна доступная сумма. Нажмите «Получить оплату».",
    "file": "vo/T7.wav",
-   "start": 40.77,
+   "start": 37.47,
    "gain_db": 0
   },
   {
    "id": "T8",
    "text": "Проверьте сумму и карту, и нажмите «Подтвердить».",
    "file": "vo/T8.wav",
-   "start": 46.93,
+   "start": 43.47,
    "gain_db": 0
   },
   {
    "id": "T9",
    "text": "Откроется заявление. Нажмите «Подписать» и введите код из эс-эм-эс.",
    "file": "vo/T9.wav",
-   "start": 50.83,
+   "start": 47.37,
    "gain_db": 0
   },
   {
    "id": "T10",
    "text": "Заявка в обработке. А через несколько секунд деньги уже на карте.",
    "file": "vo/T10.wav",
-   "start": 59.03,
+   "start": 55.57,
    "gain_db": 0
   },
   {
    "id": "T11",
    "text": "Сохраните видео, чтобы не потерять.",
    "file": "vo/T11.wav",
-   "start": 64.98,
+   "start": 61.52,
    "gain_db": 0
   }
  ],
  "sfx": [
   {
    "file": "pop",
-   "at": 13.32,
+   "at": 13.1,
    "gain_db": -19
   },
   {
    "file": "pop",
-   "at": 16.55,
+   "at": 16.33,
    "gain_db": -19
   },
   {
    "file": "pop",
-   "at": 18.35,
+   "at": 18.13,
    "gain_db": -19
   },
   {
    "file": "pop",
-   "at": 20.18,
+   "at": 19.96,
    "gain_db": -19
   },
   {
    "file": "pop",
-   "at": 30.63,
+   "at": 27.31,
    "gain_db": -19
   },
   {
    "file": "pop",
-   "at": 34.77,
+   "at": 31.45,
    "gain_db": -19
   },
   {
    "file": "pop",
-   "at": 37.87,
+   "at": 34.6,
    "gain_db": -19
   },
   {
    "file": "pop",
-   "at": 46.52,
+   "at": 43.05,
    "gain_db": -19
   },
   {
    "file": "pop",
-   "at": 49.88,
+   "at": 46.4,
    "gain_db": -19
   },
   {
    "file": "pop",
-   "at": 52.38,
+   "at": 49.1,
    "gain_db": -19
   },
   {
    "file": "whoosh-short",
-   "at": 10.77,
+   "at": 10.37,
    "gain_db": -22
   },
   {
    "file": "whoosh-short",
-   "at": 40.47,
+   "at": 37.17,
    "gain_db": -22
   },
   {
    "file": "chime",
-   "at": 38.17,
+   "at": 34.87,
    "gain_db": -16,
    "max": 1.6
   },
   {
    "file": "notification",
-   "at": 60.33,
+   "at": 56.87,
    "gain_db": -18,
    "max": 1.2
   },
   {
    "file": "coin_collect",
-   "at": 60.58,
+   "at": 57.12,
    "gain_db": -18,
    "max": 1.2
   },
   {
    "file": "chime",
-   "at": 64.73,
+   "at": 61.27,
    "gain_db": -19,
    "max": 1.6
   }
@@ -187,7 +188,7 @@
  "music": {
   "file": "music/bgm.mp3",
   "gain_db": -19,
-  "fade_out_at": 66.33,
+  "fade_out_at": 62.870000000000005,
   "duck": {
    "threshold": 0.02,
    "ratio": 6,

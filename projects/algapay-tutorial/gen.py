@@ -20,13 +20,13 @@ HL = [
  ("acc",  (25,561,541,101), .4, 3.15, 3.15),
  ("add",  (199,1142,194,64), .1, 1.35, 1.35),
  ("card", (25,182,543,95), .6, 1.85, 1.85),
- ("form", (67,413,461,301), 1.0, 6.4, None), ("form", (129,745,334,63), 6.4, 10.5, 10.5),
- ("kaspi",(25,632,545,108), .2, 2.0, None), ("kaspi", (25,760,545,72), 2.0, 4.1, 4.1),
+ ("form", (67,413,461,301), 1.0, 4.0, None), ("form", (129,745,334,63), 4.0, 7.4, 7.4),
+ ("kaspi",(25,632,545,108), .2, 2.0, None), ("kaspi", (25,760,545,72), 2.0, 3.9, 3.9),
  ("forte",(70,520,455,56), .3, 1.8, None),
- ("upd",  (34,1180,524,68), .4, 1.7, 1.7),
+ ("upd",  (34,1180,524,68), .4, 1.55, 1.55),
  ("mine", (20,265,552,100), .2, 2.6, None),
- ("home", (24,296,440,84), .5, 3.2, None), ("home", (52,388,489,73), 3.2, 6.35, 6.35),
- ("wd",   (33,198,525,99), 0, 1.5, None), ("wd", (33,355,525,92), 1.5, 2.5, None), ("wd", (23,517,544,73), 2.5, 3.45, 3.45),
+ ("home", (24,296,440,84), .5, 3.2, None), ("home", (52,388,489,73), 3.2, 6.0, 6.0),
+ ("wd",   (33,198,525,99), 0, 1.5, None), ("wd", (33,355,525,92), 1.5, 2.5, None), ("wd", (23,517,544,73), 2.3, 3.25, 3.25),
  ("sign", (30,1127,532,73), .2, 2.65, 2.65), ("sign", (25,330,545,130), 3.3, 8.4, None),
  ("done", (60,170,472,235), .3, 2.0, None), ("done", (8,52,578,104), 2.2, 5.6, None),
 ]
@@ -43,13 +43,13 @@ CAP = [  # (с, по, подзаголовок-часть, текст)
  (S["done"]["start"], END-3.2, "Часть 2 · вывод денег", "✓ Деньги на карте"),
 ]
 ENDCARD = END - 3.2
-VO = {"T1": .3, "T2": S["prof"]["start"]+.4, "T3": S["add"]["start"]+.25, "T4": S["form"]["start"]+.85,
+VO = {"T1": .3, "T2": S["prof"]["start"]+.4, "T3": S["add"]["start"]-.35, "T4": S["form"]["start"]+.85,
       "T5": S["kaspi"]["start"]+.2, "T6": S["mine"]["start"]+.1, "T7": S["home"]["start"]+.3, "T8": S["wd"]["start"]+.2,
       "T9": S["sign"]["start"]+.8, "T10": S["done"]["start"]+.8, "T11": ENDCARD+.35}
 # ---------- аудио ----------
 cfg = json.load(open(P/"audio/cues.json")); cfg["duration"] = END
 for ln in cfg["lines"]: ln["start"] = round(VO[ln["id"]], 2); ln.setdefault("gain_db", 0)
-taps = [S[h[0]]["start"] + h[4] - .3 for h in HL if h[4] is not None]
+taps = [S[h[0]]["start"] + h[4] - .12 for h in HL if h[4] is not None]
 sfx = [dict(file="pop", at=round(t, 2), gain_db=-19) for t in taps]
 sfx += [dict(file="whoosh-short", at=round(S[k]["start"], 2), gain_db=-22) for k in ("prof", "home")]
 sfx += [dict(file="chime", at=round(S["mine"]["start"]+.1, 2), gain_db=-16, max=1.6),
@@ -65,13 +65,20 @@ json.dump(cfg, open(P/"audio/cues.json", "w"), ensure_ascii=False, indent=1)
 # ---------- HTML ----------
 js = []
 def T(x): return round(x, 3)
+SEP = '<span class="sep"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#FFD54A"/><path d="M15 11 L25 20 L15 29" fill="none" stroke="#14161B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+def capfmt(txt):
+    plain = txt.replace("<br>", "\n")
+    longest = max(len(l) for l in plain.split("\n"))
+    fs = min(66, int(860 / (longest * 0.6)))
+    return fs, txt.replace(" → ", SEP)
 for i, (sid, (x, y, w, h), a, b, tap) in enumerate(HL):
     s = S[sid]; t0 = s["start"] + a; t1 = s["start"] + b
     X, Y = scr(x, y); W, Hh = w*K, h*K
     up = (y + h/2) > 900            # стрелка сверху, указывает вниз
     js.append(f"hl({i},{T(X)},{T(Y)},{T(W)},{T(Hh)},{T(t0)},{T(t1)},{'true' if tap is not None else 'false'},{'true' if up else 'false'});")
 for i, (a, b, part, txt) in enumerate(CAP):
-    js.append(f"cap({i},{T(a)},{T(b)},{json.dumps(part, ensure_ascii=False)},{json.dumps(txt, ensure_ascii=False)});")
+    fs, html_ = capfmt(txt)
+    js.append(f"cap({i},{T(a + (0 if i == 0 else .08))},{T(b - .45)},{json.dumps(part, ensure_ascii=False)},{json.dumps(html_, ensure_ascii=False)},{fs});")
 cam = []
 for s in TL["segments"]:
     for rel, z, fy, yt in CAM[s["id"]]:
@@ -98,12 +105,13 @@ html,body{{margin:0;background:var(--g1)}}
 #bezel{{z-index:3}} #marks{{z-index:4;left:0;top:0;width:1080px;height:1920px}}
 #shadow{{position:absolute;left:{PX-14}px;top:{PY-14}px;width:{round(592*K)+28}px;height:{round(1280*K)+28}px;border-radius:70px;background:#0A0C10;box-shadow:0 40px 90px rgba(0,0,0,.45);z-index:1}}
 .hl{{position:absolute;border:6px solid var(--yel);border-radius:22px;box-shadow:0 0 0 6px rgba(255,213,74,.25),0 0 30px rgba(255,213,74,.55);opacity:0;box-sizing:border-box}}
-.ar{{position:absolute;width:110px;height:120px;opacity:0}}
-.rip{{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:60px;background:rgba(255,213,74,.55);border:5px solid #fff;opacity:0;box-sizing:border-box}}
-#top{{position:absolute;left:0;top:0;width:1080px;height:370px;z-index:10;background:linear-gradient(180deg,rgba(14,58,34,.98) 0%,rgba(14,58,34,.92) 78%,rgba(14,58,34,0) 100%)}}
+.ar{{position:absolute;width:96px;height:112px;opacity:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}}
+.rip{{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:55px;background:rgba(255,255,255,.38);border:4px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;box-sizing:border-box}}
+#top{{position:absolute;left:0;top:0;width:1080px;height:360px;z-index:10;background:linear-gradient(180deg,#0E3A22 0%,#0F3D24 80%,rgba(15,61,36,0) 100%)}}
 .cap{{position:absolute;left:0;top:130px;width:1080px;text-align:center;opacity:0}}
 .part{{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:30px;letter-spacing:.5px;text-transform:uppercase;padding:8px 24px 10px;border-radius:26px}}
-.txt{{margin-top:18px;color:#fff;font-weight:800;font-size:66px;line-height:1.08;letter-spacing:-1px;text-shadow:0 4px 0 rgba(0,0,0,.25)}}
+.txt{{margin:18px auto 0;max-width:900px;color:#fff;font-weight:800;line-height:1.1;letter-spacing:-.5px;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.25)}}
+.sep{{display:inline-block;vertical-align:middle;margin:0 16px;position:relative;top:-4px}} .sep svg{{display:block}}
 #logo{{position:absolute;right:110px;top:186px;width:64px;height:64px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;z-index:11;box-shadow:0 4px 14px rgba(0,0,0,.2)}}
 #badge{{position:absolute;left:0;width:1080px;top:{round(PY+250*K)}px;text-align:center;z-index:6;opacity:0}}
 #badge div{{display:inline-block;background:#1FAA59;color:#fff;font-weight:800;font-size:44px;padding:16px 34px 20px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.35)}}
@@ -140,7 +148,7 @@ const M=document.getElementById('marks'), C=document.getElementById('caps');
 const CAMEL=['#phone','#bezel','#shadow','#marks','#badge'];
 CAMEL.forEach(id=>{{const e=document.querySelector(id); const r={{l:e.offsetLeft,t:e.offsetTop}}; gsap.set(e,{{transformOrigin:(540-r.l)+'px '+(960-r.t)+'px'}});}});
 function cam(z,dy,t,d){{ if(d===0) gsap.set(CAMEL,{{scale:z,y:dy}}); else tl.to(CAMEL,{{scale:z,y:dy,duration:d,ease:'power2.inOut'}},t); }}
-const ARROW='<svg viewBox="0 0 110 120"><path d="M55 116 L8 62 H36 V4 H74 V62 H102Z" fill="#FFD54A" stroke="#14161B" stroke-width="6" stroke-linejoin="round"/></svg>';
+const ARROW='<svg viewBox="0 0 96 112" width="96" height="112"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset="1" stop-color="#FFC21A"/></linearGradient></defs><path d="M37 6 H59 A7 7 0 0 1 66 13 V52 H80 A6 6 0 0 1 84.3 62.2 L52.3 97.2 A6 6 0 0 1 43.7 97.2 L11.7 62.2 A6 6 0 0 1 16 52 H30 V13 A7 7 0 0 1 37 6Z" fill="url(#ag)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>';
 function hl(i,x,y,w,h,t0,t1,tap,up){{
   const d=document.createElement('div'); d.className='hl'; d.style.cssText=`left:${{x-8}}px;top:${{y-8}}px;width:${{w+16}}px;height:${{h+16}}px`; M.appendChild(d);
   tl.fromTo(d,{{opacity:0,scale:1.15}},{{opacity:1,scale:1,duration:.3,ease:'back.out(2)'}},t0);
@@ -148,21 +156,21 @@ function hl(i,x,y,w,h,t0,t1,tap,up){{
   tl.to(d,{{opacity:0,duration:.2}},t1);
   if(tap){{
     const a=document.createElement('div'); a.className='ar'; a.innerHTML=ARROW; M.appendChild(a);
-    const cx=x+w/2-55; const ay= up? y-128 : y+h+8;
+    const cx=x+w/2-48; const ay= up? y-120 : y+h+10;
     a.style.left=cx+'px'; a.style.top=ay+'px'; if(!up) a.style.transform='rotate(180deg)';
     const ta=Math.max(t0,t1-1.4);
     tl.fromTo(a,{{opacity:0,y:up?-40:40}},{{opacity:1,y:0,duration:.35,ease:'back.out(2)'}},ta);
     tl.to(a,{{y:up?14:-14,duration:.3,yoyo:true,repeat:1,ease:'sine.inOut'}},ta+.4);
     tl.to(a,{{opacity:0,duration:.15}},t1);
     const r=document.createElement('div'); r.className='rip'; r.style.left=(x+w/2)+'px'; r.style.top=(y+h/2)+'px'; M.appendChild(r);
-    tl.fromTo(r,{{opacity:.95,scale:.35}},{{opacity:0,scale:1.5,duration:.45,ease:'power2.out',immediateRender:false}},t1-.28);
+    tl.fromTo(r,{{opacity:0,scale:1.35}},{{opacity:1,scale:.8,duration:.2,ease:'power2.out',immediateRender:false}},t1-.32); tl.to(r,{{opacity:0,scale:1.6,duration:.35,ease:'power2.out'}},t1-.1);
   }}
 }}
-function cap(i,a,b,part,txt){{
-  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><img src="assets/ge_mark.svg" style="width:34px;height:34px;vertical-align:-8px;margin-right:12px;background:#fff;border-radius:9px;padding:2px"/>${{part}}</div><div class="txt">${{txt}}</div>`; C.appendChild(d);
+function cap(i,a,b,part,txt,fs){{
+  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><img src="assets/ge_mark.svg" style="width:34px;height:34px;vertical-align:-8px;margin-right:12px;background:#fff;border-radius:9px;padding:2px"/>${{part}}</div><div class="txt" style="font-size:${{fs}}px">${{txt}}</div>`; C.appendChild(d);
   if(i===0) d.style.top='110px';
   tl.fromTo(d,{{opacity:0,y:24}},{{opacity:1,y:0,duration:.3,ease:'power2.out'}},a);
-  tl.to(d,{{opacity:0,y:-16,duration:.22,ease:'power2.in'}},b-.18);
+  tl.to(d,{{opacity:0,y:-12,duration:.2,ease:'power2.in'}},b);
 }}
 {chr(10).join(js)}
 {chr(10).join(cam)}
@@ -170,7 +178,7 @@ tl.fromTo('#pl1',{{opacity:0,y:40}},{{opacity:1,y:0,duration:.4,ease:'back.out(2
 tl.fromTo('#pl2',{{opacity:0,y:40}},{{opacity:1,y:0,duration:.4,ease:'back.out(2)'}},{T(7.3)});
 tl.to(['#pl1','#pl2'],{{opacity:0,duration:.3}},{T(S['hook']['end']-.35)});
 tl.fromTo('#badge',{{opacity:0,scale:.7}},{{opacity:1,scale:1,duration:.4,ease:'back.out(2)'}},{T(badge_t0)});
-tl.to('#badge',{{opacity:0,duration:.25}},{T(S['form']['start']+6.2)});
+tl.to('#badge',{{opacity:0,duration:.25}},{T(S['form']['start']+4.0)});
 tl.fromTo('#endc',{{opacity:0}},{{opacity:1,duration:.4}},{T(ENDCARD)});
 tl.from('#endc .ok',{{scale:0,duration:.45,ease:'back.out(2.5)'}},{T(ENDCARD+.1)});
 tl.from(['#endc h1','#endc p','#endc .ge'],{{opacity:0,y:30,duration:.35,stagger:.15}},{T(ENDCARD+.25)});

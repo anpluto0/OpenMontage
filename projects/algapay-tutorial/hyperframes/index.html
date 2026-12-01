@@ -16,12 +16,13 @@ html,body{margin:0;background:var(--g1)}
 #bezel{z-index:3} #marks{z-index:4;left:0;top:0;width:1080px;height:1920px}
 #shadow{position:absolute;left:165px;top:326px;width:750px;height:1588px;border-radius:70px;background:#0A0C10;box-shadow:0 40px 90px rgba(0,0,0,.45);z-index:1}
 .hl{position:absolute;border:6px solid var(--yel);border-radius:22px;box-shadow:0 0 0 6px rgba(255,213,74,.25),0 0 30px rgba(255,213,74,.55);opacity:0;box-sizing:border-box}
-.ar{position:absolute;width:110px;height:120px;opacity:0}
-.rip{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:60px;background:rgba(255,213,74,.55);border:5px solid #fff;opacity:0;box-sizing:border-box}
-#top{position:absolute;left:0;top:0;width:1080px;height:370px;z-index:10;background:linear-gradient(180deg,rgba(14,58,34,.98) 0%,rgba(14,58,34,.92) 78%,rgba(14,58,34,0) 100%)}
+.ar{position:absolute;width:96px;height:112px;opacity:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.rip{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:55px;background:rgba(255,255,255,.38);border:4px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;box-sizing:border-box}
+#top{position:absolute;left:0;top:0;width:1080px;height:360px;z-index:10;background:linear-gradient(180deg,#0E3A22 0%,#0F3D24 80%,rgba(15,61,36,0) 100%)}
 .cap{position:absolute;left:0;top:130px;width:1080px;text-align:center;opacity:0}
 .part{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:30px;letter-spacing:.5px;text-transform:uppercase;padding:8px 24px 10px;border-radius:26px}
-.txt{margin-top:18px;color:#fff;font-weight:800;font-size:66px;line-height:1.08;letter-spacing:-1px;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.txt{margin:18px auto 0;max-width:900px;color:#fff;font-weight:800;line-height:1.1;letter-spacing:-.5px;white-space:nowrap;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sep{display:inline-block;vertical-align:middle;margin:0 16px;position:relative;top:-4px} .sep svg{display:block}
 #logo{position:absolute;right:110px;top:186px;width:64px;height:64px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;z-index:11;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 #badge{position:absolute;left:0;width:1080px;top:645px;text-align:center;z-index:6;opacity:0}
 #badge div{display:inline-block;background:#1FAA59;color:#fff;font-weight:800;font-size:44px;padding:16px 34px 20px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
@@ -37,9 +38,9 @@ html,body{margin:0;background:var(--g1)}
 #endc .ge span{width:84px;height:84px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center}
 </style></head>
 <body>
-<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="67.83">
+<div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="64.37">
 <div id="shadow"></div>
-<video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="67.83" data-track-index="0" muted playsinline></video>
+<video id="phone" class="clip" src="assets/phone.mp4" data-start="0" data-duration="64.37" data-track-index="0" muted playsinline></video>
 <svg id="bezel" viewBox="0 0 722 1560"><path fill-rule="evenodd" fill="#0A0C10" d="M-20 -20 H742 V1580 H-20Z M56 0 H666 Q722 0 722 56 V1504 Q722 1560 666 1560 H56 Q0 1560 0 1504 V56 Q0 0 56 0Z"/></svg>
 <div id="marks"></div>
 <div id="plan" style="position:absolute;left:90px;width:900px;top:900px;z-index:7">
@@ -49,7 +50,7 @@ html,body{margin:0;background:var(--g1)}
 <div id="top"></div>
 <div id="caps" style="position:absolute;inset:0;z-index:12;pointer-events:none"></div>
 <div id="endc"><div class="ok">✓</div><h1>Готово! Деньги<br>на вашей карте</h1><p>Сохраните, чтобы не потерять</p><div class="ge"><span><img src="assets/ge_mark.svg" style="width:60px;height:60px"/></span>Green Express</div></div>
-<audio id="vo" src="assets/mix.wav" data-start="0" data-duration="67.83" data-track-index="10" data-volume="1"></audio>
+<audio id="vo" src="assets/mix.wav" data-start="0" data-duration="64.37" data-track-index="10" data-volume="1"></audio>
 </div>
 <script>
 window.__timelines=window.__timelines||{};
@@ -58,7 +59,7 @@ const M=document.getElementById('marks'), C=document.getElementById('caps');
 const CAMEL=['#phone','#bezel','#shadow','#marks','#badge'];
 CAMEL.forEach(id=>{const e=document.querySelector(id); const r={l:e.offsetLeft,t:e.offsetTop}; gsap.set(e,{transformOrigin:(540-r.l)+'px '+(960-r.t)+'px'});});
 function cam(z,dy,t,d){ if(d===0) gsap.set(CAMEL,{scale:z,y:dy}); else tl.to(CAMEL,{scale:z,y:dy,duration:d,ease:'power2.inOut'},t); }
-const ARROW='<svg viewBox="0 0 110 120"><path d="M55 116 L8 62 H36 V4 H74 V62 H102Z" fill="#FFD54A" stroke="#14161B" stroke-width="6" stroke-linejoin="round"/></svg>';
+const ARROW='<svg viewBox="0 0 96 112" width="96" height="112"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset="1" stop-color="#FFC21A"/></linearGradient></defs><path d="M37 6 H59 A7 7 0 0 1 66 13 V52 H80 A6 6 0 0 1 84.3 62.2 L52.3 97.2 A6 6 0 0 1 43.7 97.2 L11.7 62.2 A6 6 0 0 1 16 52 H30 V13 A7 7 0 0 1 37 6Z" fill="url(#ag)" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/></svg>';
 function hl(i,x,y,w,h,t0,t1,tap,up){
   const d=document.createElement('div'); d.className='hl'; d.style.cssText=`left:${x-8}px;top:${y-8}px;width:${w+16}px;height:${h+16}px`; M.appendChild(d);
   tl.fromTo(d,{opacity:0,scale:1.15},{opacity:1,scale:1,duration:.3,ease:'back.out(2)'},t0);
@@ -66,79 +67,79 @@ function hl(i,x,y,w,h,t0,t1,tap,up){
   tl.to(d,{opacity:0,duration:.2},t1);
   if(tap){
     const a=document.createElement('div'); a.className='ar'; a.innerHTML=ARROW; M.appendChild(a);
-    const cx=x+w/2-55; const ay= up? y-128 : y+h+8;
+    const cx=x+w/2-48; const ay= up? y-120 : y+h+10;
     a.style.left=cx+'px'; a.style.top=ay+'px'; if(!up) a.style.transform='rotate(180deg)';
     const ta=Math.max(t0,t1-1.4);
     tl.fromTo(a,{opacity:0,y:up?-40:40},{opacity:1,y:0,duration:.35,ease:'back.out(2)'},ta);
     tl.to(a,{y:up?14:-14,duration:.3,yoyo:true,repeat:1,ease:'sine.inOut'},ta+.4);
     tl.to(a,{opacity:0,duration:.15},t1);
     const r=document.createElement('div'); r.className='rip'; r.style.left=(x+w/2)+'px'; r.style.top=(y+h/2)+'px'; M.appendChild(r);
-    tl.fromTo(r,{opacity:.95,scale:.35},{opacity:0,scale:1.5,duration:.45,ease:'power2.out',immediateRender:false},t1-.28);
+    tl.fromTo(r,{opacity:0,scale:1.35},{opacity:1,scale:.8,duration:.2,ease:'power2.out',immediateRender:false},t1-.32); tl.to(r,{opacity:0,scale:1.6,duration:.35,ease:'power2.out'},t1-.1);
   }
 }
-function cap(i,a,b,part,txt){
-  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><img src="assets/ge_mark.svg" style="width:34px;height:34px;vertical-align:-8px;margin-right:12px;background:#fff;border-radius:9px;padding:2px"/>${part}</div><div class="txt">${txt}</div>`; C.appendChild(d);
+function cap(i,a,b,part,txt,fs){
+  const d=document.createElement('div'); d.className='cap'; d.innerHTML=`<div class="part"><img src="assets/ge_mark.svg" style="width:34px;height:34px;vertical-align:-8px;margin-right:12px;background:#fff;border-radius:9px;padding:2px"/>${part}</div><div class="txt" style="font-size:${fs}px">${txt}</div>`; C.appendChild(d);
   if(i===0) d.style.top='110px';
   tl.fromTo(d,{opacity:0,y:24},{opacity:1,y:0,duration:.3,ease:'power2.out'},a);
-  tl.to(d,{opacity:0,y:-16,duration:.22,ease:'power2.in'},b-.18);
+  tl.to(d,{opacity:0,y:-12,duration:.2,ease:'power2.in'},b);
 }
 hl(0,208.25,700.75,536.25,102.375,0.8,4.6,false,false);
 hl(1,242.375,812.875,595.969,88.969,2.4,4.6,false,false);
-hl(2,764.0,1723.281,134.062,119.438,12.067,13.617,true,true);
-hl(3,209.469,1023.719,659.344,123.094,14.1,16.85,true,false);
-hl(4,421.531,1731.812,236.438,78.0,17.4,18.65,true,true);
-hl(5,209.469,561.812,661.781,115.781,19.233,20.483,true,false);
-hl(6,260.656,843.344,561.844,366.844,21.433,26.833,false,false);
-hl(7,336.219,1247.969,407.062,76.781,26.833,30.933,true,false);
-hl(8,209.469,1110.25,664.219,131.625,31.167,32.967,false,false);
-hl(9,209.469,1266.25,664.219,87.75,32.967,35.067,true,false);
-hl(10,264.312,973.75,554.531,68.25,35.267,36.767,false,false);
-hl(11,220.438,1778.125,638.625,82.875,36.867,38.167,true,true);
-hl(12,203.375,662.969,672.75,121.875,38.267,40.667,false,false);
-hl(13,208.25,700.75,536.25,102.375,40.967,43.667,false,false);
-hl(14,242.375,812.875,595.969,88.969,43.667,46.817,true,false);
-hl(15,219.219,581.312,639.844,120.656,46.733,48.233,false,false);
-hl(16,219.219,772.656,639.844,112.125,48.233,49.233,false,false);
-hl(17,207.031,970.094,663.0,88.969,49.233,50.183,true,false);
-hl(18,215.562,1713.531,648.375,88.969,50.233,52.683,true,true);
-hl(19,209.469,742.188,664.219,158.438,53.333,58.433,false,false);
-hl(20,252.125,547.188,575.25,286.406,58.533,60.233,false,false);
-hl(21,188.75,403.375,704.438,126.75,60.433,63.833,false,false);
-cap(0,0,11.067,"AlgaPay · инструкция","Вывод доступен.<br>Что дальше?");
-cap(1,10.767,17.6,"Часть 1 · привязка карты","Профиль → Мои счета");
-cap(2,17.3,20.733,"Часть 1 · привязка карты","Добавить → Банковская карта");
-cap(3,20.433,31.267,"Часть 1 · привязка карты","Данные карты → Сохранить");
-cap(4,30.967,35.267,"Часть 1 · привязка карты","Код из СМС → Подтвердить");
-cap(5,34.967,40.767,"Часть 1 · привязка карты","✓ Карта привязана");
-cap(6,40.467,47.033,"Часть 2 · вывод денег","Получить оплату");
-cap(7,46.733,50.333,"Часть 2 · вывод денег","Сумма и карта → Подтвердить");
-cap(8,50.033,58.533,"Часть 2 · вывод денег","Подписать → код из СМС");
-cap(9,58.233,64.63,"Часть 2 · вывод денег","✓ Деньги на карте");
+hl(2,764.0,1723.281,134.062,119.438,11.667,13.217,true,true);
+hl(3,209.469,1023.719,659.344,123.094,13.7,16.45,true,false);
+hl(4,421.531,1731.812,236.438,78.0,17.0,18.25,true,true);
+hl(5,209.469,561.812,661.781,115.781,18.833,20.083,true,false);
+hl(6,260.656,843.344,561.844,366.844,21.033,24.033,false,false);
+hl(7,336.219,1247.969,407.062,76.781,24.033,27.433,true,false);
+hl(8,209.469,1110.25,664.219,131.625,27.867,29.667,false,false);
+hl(9,209.469,1266.25,664.219,87.75,29.667,31.567,true,false);
+hl(10,264.312,973.75,554.531,68.25,31.967,33.467,false,false);
+hl(11,220.438,1778.125,638.625,82.875,33.567,34.717,true,true);
+hl(12,203.375,662.969,672.75,121.875,34.967,37.367,false,false);
+hl(13,208.25,700.75,536.25,102.375,37.667,40.367,false,false);
+hl(14,242.375,812.875,595.969,88.969,40.367,43.167,true,false);
+hl(15,219.219,581.312,639.844,120.656,43.267,44.767,false,false);
+hl(16,219.219,772.656,639.844,112.125,44.767,45.767,false,false);
+hl(17,207.031,970.094,663.0,88.969,45.567,46.517,true,false);
+hl(18,215.562,1713.531,648.375,88.969,46.767,49.217,true,true);
+hl(19,209.469,742.188,664.219,158.438,49.867,54.967,false,false);
+hl(20,252.125,547.188,575.25,286.406,55.067,56.767,false,false);
+hl(21,188.75,403.375,704.438,126.75,56.967,60.367,false,false);
+cap(0,0,10.217,"AlgaPay · инструкция","Вывод доступен.<br>Что дальше?",66);
+cap(1,10.447,16.75,"Часть 1 · привязка карты","Профиль<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Мои счета",66);
+cap(2,16.98,19.883,"Часть 1 · привязка карты","Добавить<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Банковская карта",53);
+cap(3,20.113,27.517,"Часть 1 · привязка карты","Данные карты<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Сохранить",59);
+cap(4,27.747,31.517,"Часть 1 · привязка карты","Код из СМС<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Подтвердить",59);
+cap(5,31.747,37.017,"Часть 1 · привязка карты","✓ Карта привязана",66);
+cap(6,37.247,43.117,"Часть 2 · вывод денег","Получить оплату",66);
+cap(7,43.347,46.417,"Часть 2 · вывод денег","Сумма и карта<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>Подтвердить",53);
+cap(8,46.647,54.617,"Часть 2 · вывод денег","Подписать<span class=\"sep\"><svg viewBox=\"0 0 40 40\" width=\"40\" height=\"40\"><circle cx=\"20\" cy=\"20\" r=\"20\" fill=\"#FFD54A\"/><path d=\"M15 11 L25 20 L15 29\" fill=\"none\" stroke=\"#14161B\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span>код из СМС",65);
+cap(9,54.847,60.72,"Часть 2 · вывод денег","✓ Деньги на карте",66);
 cam(1.15,50.484,0,0);
-cam(1.0,-233.125,10.617,.6);
-cam(1.0,-453.0,11.617,.6);
-cam(1.1,18.719,13.55,.6);
-cam(1.0,-440.812,17.15,.6);
-cam(1.15,102.609,18.883,.6);
-cam(1.2,-85.0,20.283,.6);
-cam(1.2,-289.75,30.817,.6);
-cam(1.2,-18.0,34.817,.6);
-cam(1.0,-499.562,36.317,.6);
-cam(1.25,142.734,37.917,.6);
-cam(1.25,86.562,40.317,.6);
-cam(1.25,86.094,46.583,.6);
-cam(1.0,-433.75,49.883,.6);
-cam(1.2,19.75,52.883,.6);
-cam(1.15,152.531,58.083,.6);
-cam(1.15,232.687,60.083,.6);
+cam(1.0,-233.125,10.217,.6);
+cam(1.0,-453.0,11.217,.6);
+cam(1.1,18.719,13.15,.6);
+cam(1.0,-440.812,16.75,.6);
+cam(1.15,102.609,18.483,.6);
+cam(1.2,-85.0,19.883,.6);
+cam(1.2,-289.75,27.517,.6);
+cam(1.2,-18.0,31.517,.6);
+cam(1.0,-499.562,33.017,.6);
+cam(1.25,142.734,34.617,.6);
+cam(1.25,86.562,37.017,.6);
+cam(1.25,86.094,43.117,.6);
+cam(1.0,-433.75,46.417,.6);
+cam(1.2,19.75,49.417,.6);
+cam(1.15,152.531,54.617,.6);
+cam(1.15,232.687,56.617,.6);
 tl.fromTo('#pl1',{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},4.7);
 tl.fromTo('#pl2',{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:'back.out(2)'},7.3);
-tl.to(['#pl1','#pl2'],{opacity:0,duration:.3},10.717);
-tl.fromTo('#badge',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},21.033);
-tl.to('#badge',{opacity:0,duration:.25},26.633);
-tl.fromTo('#endc',{opacity:0},{opacity:1,duration:.4},64.63);
-tl.from('#endc .ok',{scale:0,duration:.45,ease:'back.out(2.5)'},64.73);
-tl.from(['#endc h1','#endc p','#endc .ge'],{opacity:0,y:30,duration:.35,stagger:.15},64.88);
-tl.set({},{},67.83);
+tl.to(['#pl1','#pl2'],{opacity:0,duration:.3},10.317);
+tl.fromTo('#badge',{opacity:0,scale:.7},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},20.633);
+tl.to('#badge',{opacity:0,duration:.25},24.033);
+tl.fromTo('#endc',{opacity:0},{opacity:1,duration:.4},61.17);
+tl.from('#endc .ok',{scale:0,duration:.45,ease:'back.out(2.5)'},61.27);
+tl.from(['#endc h1','#endc p','#endc .ge'],{opacity:0,y:30,duration:.35,stagger:.15},61.42);
+tl.set({},{},64.37);
 window.__timelines['main']=tl;
 </script></body></html>
