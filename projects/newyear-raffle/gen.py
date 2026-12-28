@@ -12,17 +12,18 @@ for l in C["lines"]:
     ws=W[l["id"]]; ch=[]; cur=[]
     for w in ws:
         if w["w"]=="—": continue
+        if w["w"]=="и" and len(" ".join(x["w"] for x in cur))>12: ch.append(cur); cur=[]
         cur.append(w); tx=" ".join(x["w"] for x in cur)
         if w["w"][-1] in "!?.," and (len(tx)>13 or w["w"][-1] in "!?.") or len(tx)>27: ch.append(cur); cur=[]
     if cur: ch.append(cur)
     for i,c in enumerate(ch):
-        tx=" ".join(x["w"] for x in c).replace("Го-о-о-ол!","ГО-О-О-ОЛ!"); a=c[0]["s"]-.05; b=ch[i+1][0]["s"]-.05 if i+1<len(ch) else min(c[-1]["e"]+.25,NX.get(l["id"],D))
+        tx=" ".join(x["w"] for x in c); a=c[0]["s"]-.05; b=ch[i+1][0]["s"]-.05 if i+1<len(ch) else min(c[-1]["e"]+.25,NX.get(l["id"],D))
         js.append(f"cap({n},{a:.3f},{b:.3f},{J(tx)},{J(l['tr'])},{J(l['who'])},{int(i==0)});"); n+=1
     js.append(f"talk({J(l['who'])},{J([[round(w['s'],3),round(w['e'],3)] for w in ws if w['w']!='—'])});")
 g1,g2=ST["L05"],ST["L07"]
-def names(line,rows,k,y0,x1):
-    return [f"ring({W[line][i+1]['s']-.05:.3f},{W[line][i+1]['e']+.12:.3f},{110+34*k:.0f},{288+(290+122*i-y0)*k-44*k:.0f},{x1*k:.0f},{88*k:.0f});" for i in range(rows)]
-js+=names("L05",5,860/740,6,300)+names("L07",6,860/850,4,300)
+def names(line,rows,k,y0,x1,o):
+    return [f"ring({W[line][i+o]['s']-.05:.3f},{W[line][i+o]['e']+.12:.3f},{110+34*k:.0f},{288+(290+122*i-y0)*k-44*k:.0f},{x1*k:.0f},{88*k:.0f});" for i in range(rows)]
+js+=names("L05",5,860/740,6,300,3)+names("L07",6,860/850,4,300,2)
 js+=[f"goal({g1:.3f},0);",f"goal({g2:.3f},1);",f"press({T['P1']:.3f},{110+296*860/592:.0f},{288+(444-4)*860/592:.0f});",f"press({T['P2']:.3f},{110+296*860/592:.0f},{288+(894-290)*860/592:.0f});"]
 p1=next(w["s"] for w in W["L05"] if w["w"]=="десять"); p2=next(w["s"] for w in W["L07"] if w["w"]=="жиырма")
 def conf(t,n,seed):
@@ -44,7 +45,12 @@ js+=[f"pop('#h1',.15);pulse('#h1',{pick('L01','Пятьсот'):.3f});",f"pop('#
 def wc(r,c): return f'<div class="wc {c}"><b>{r[0]}</b><i>№{r[3]} · {r[1]} доставок · {r[2]}</i></div>'.replace("131 доставок","131 доставка").replace("72 доставок","72 доставки").replace("183 доставок","183 доставки").replace("171 доставок","171 доставка").replace("173 доставок","173 доставки")
 snow="".join(f'<circle class="sn" data-v="{random.randint(60,150)}" data-p="{random.random():.3f}" cx="{random.randint(0,1080)}" cy="0" r="{random.uniform(2,6):.1f}" fill="#fff" opacity="{random.uniform(.25,.7):.2f}"/>' for _ in range(70))
 cols=["#1F7A44","#2A9155","#F2D64B","#E9F5EC","#17613A","#E8685C"]
-crowd="".join(f'<g class="cr" data-k="{random.random():.2f}"><circle cx="{x+random.randint(-8,8)}" cy="{y}" r="24" fill="{random.choice(["#EFC79A","#D9A878","#B98357"])}"/><rect x="{x-30}" y="{y+18}" width="60" height="70" rx="26" fill="{random.choice(cols)}"/></g>' for y in (1130,1190,1250,1310,1370) for x in range(-10+(y//60%2)*32,1110,64))
+def tree(x,y,k,c): return f'<g transform="translate({x} {y}) scale({k})"><path d="M0 -300 L80 -180 H46 L112 -80 H66 L140 30 H-140 L-66 -80 H-112 L-46 -180 H-80Z" fill="{c}"/><path d="M0 -300 L44 -234 Q0 -214 -44 -234Z M-112 -80 L-84 -122 Q0 -88 84 -122 L112 -80 Q0 -50 -112 -80Z" fill="#F4F7F5" opacity=".9"/><rect x="-16" y="30" width="32" height="40" fill="#6B4A2E"/></g>'
+import math
+def garl(x0,x1,y,sag,n,ph):
+    pt=[(x0+(x1-x0)*u/n,y+sag*math.sin(math.pi*u/n)) for u in range(n+1)]; c=["#FFD54A","#E5483C","#7CCBF2","#F4F7F5","#5CC987"]
+    return f'<path d="M'+" L".join(f"{a:.0f} {b:.0f}" for a,b in pt)+'" fill="none" stroke="#0A1C12" stroke-width="6"/>'+"".join(f'<circle class="bl" cx="{a:.0f}" cy="{b+17:.0f}" r="15" fill="{c[(q+ph)%5]}"/>' for q,(a,b) in enumerate(pt))
+scene=garl(-20,560,18,74,10,0)+garl(520,1100,18,74,10,2)+'<path d="M0 1330 Q270 1210 560 1320 T1080 1290 V1920 H0Z" fill="#2B6B47"/>'+"".join(tree(x,y,k,c) for x,y,k,c in ((30,1400,1.0,"#1C6B3A"),(1050,1390,1.05,"#1C6B3A"),(150,1440,.62,"#23804A"),(935,1440,.66,"#23804A")))+'<path d="M0 1470 Q300 1400 560 1462 T1080 1440 V1920 H0Z" fill="#DDEBE2"/>'
 html=f"""<!doctype html>
 <html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/><title>Розыгрыш №1</title>
 <script src="vendor/gsap.min.js"></script><script src="mascot_lib.js"></script>
@@ -59,7 +65,7 @@ html=f"""<!doctype html>
 html,body{{margin:0;background:var(--dk)}}
 #root{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Onest,sans-serif;font-weight:800;color:#fff;background:linear-gradient(#0B2718 0%,#134A2A 62%,#1C6B3A 100%)}}
 .abs{{position:absolute}} svg{{display:block;overflow:visible}}
-#beams{{left:0;top:0;z-index:0}} #crowd{{left:0;top:0;z-index:1}} #snow{{left:0;top:0;z-index:2}}
+#crowd{{left:0;top:0;z-index:1}} #snow{{left:0;top:0;z-index:2}}
 #phone{{position:absolute;left:110px;top:288px;width:860px;height:950px;z-index:3;opacity:0}}
 #frame{{left:96px;top:274px;width:888px;height:978px;box-sizing:border-box;border:14px solid #F4F7F5;border-radius:30px;z-index:4;opacity:0;box-shadow:0 0 0 6px #0A1C12,0 20px 60px rgba(0,0,0,.5)}}
 #ov{{left:0;top:0;width:1080px;height:1920px;z-index:5}}
@@ -75,7 +81,6 @@ html,body{{margin:0;background:var(--dk)}}
 .ring{{border:7px solid var(--yel);border-radius:26px;box-sizing:border-box;opacity:0;box-shadow:0 0 30px rgba(255,213,74,.6)}}
 .lt{{opacity:0}}
 .pz{{background:var(--yel);color:var(--ink);border-radius:30px;text-align:center;padding:22px 34px 26px;font-size:78px;line-height:1;white-space:nowrap}} .pz small{{display:block;font-size:32px;margin-top:10px}}
-.goal{{z-index:7;font-size:176px;letter-spacing:-6px;line-height:1;color:var(--yel);opacity:0;white-space:nowrap;-webkit-text-stroke:26px var(--ink);paint-order:stroke fill}}
 .rip{{width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:75px;background:rgba(255,255,255,.35);border:6px solid #fff;box-sizing:border-box;opacity:0}}
 #board{{flex-direction:row;gap:24px;align-items:stretch;z-index:6}} #board .col{{flex:1;display:flex;flex-direction:column;gap:14px}}
 .hd{{background:var(--yel);color:var(--ink);border-radius:26px;padding:16px 10px 20px;font-size:58px;line-height:1;white-space:nowrap}} .hd small{{display:block;font-size:29px;margin-top:8px}}
@@ -87,14 +92,13 @@ html,body{{margin:0;background:var(--dk)}}
 #desk{{left:0;top:1672px;width:1080px;height:248px;z-index:10;background:#F4F7F5;border-top:14px solid var(--yel);display:flex;justify-content:center}} #desk img{{height:58px;margin-top:38px}}
 </style></head><body>
 <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-duration="{D}">
-<svg id="beams" class="abs" width="1080" height="1920"><g fill="#fff"><path class="bm" opacity=".07" d="M60 40 L-260 1300 H330Z"/><path class="bm" opacity=".06" d="M60 40 L330 1300 H820Z"/><path class="bm" opacity=".07" d="M1020 40 L760 1300 H1340Z"/><path class="bm" opacity=".06" d="M1020 40 L250 1300 H700Z"/></g><g fill="#F4F7F5"><rect x="14" y="20" width="92" height="44" rx="12"/><rect x="974" y="20" width="92" height="44" rx="12"/></g></svg>
-<svg id="crowd" class="abs" width="1080" height="1920">{crowd}<rect y="1040" width="1080" height="400" fill="#0B2718" opacity=".5"/><rect y="1440" width="1080" height="480" fill="#2A9155"/><rect y="1440" width="1080" height="10" fill="#F4F7F5"/></svg>
+<svg id="crowd" class="abs" width="1080" height="1920">{scene}</svg>
 <video id="phone" class="clip" src="assets/screen.mp4" data-start="{T['TAB']:.3f}" data-duration="{T['BOARD']+.4-T['TAB']:.3f}" data-track-index="0" muted playsinline></video>
 <div id="frame" class="abs"></div>
 <svg id="snow" class="abs" width="1080" height="1920">{snow}</svg>
 <div id="ov" class="abs">
- <div id="l1" class="abs lt pz" style="left:150px;top:1000px">485 курьеров<small>50–124 доставки · 1-лига</small></div>
- <div id="l2" class="abs lt pz" style="left:150px;top:1000px">107 курьеров<small>125+ доставок · жоғарғы лига</small></div>
+ <div id="l1" class="abs lt pz" style="left:150px;top:1000px">485 курьеров<small>50–124 доставки · 1-топ</small></div>
+ <div id="l2" class="abs lt pz" style="left:150px;top:1000px">107 курьеров<small>125+ доставок · 2-топ</small></div>
  <div id="ts1" class="abs lt ring" style="left:114px;top:405px;width:356px;height:45px;border-width:5px;border-radius:16px"></div>
  <div id="ts2" class="abs lt ring" style="left:114px;top:391px;width:312px;height:43px;border-width:5px;border-radius:16px"></div>
  <div id="z1" class="abs lt" style="left:490px;top:400px;font-size:31px;line-height:1.2">= 16:55:43 по Алматы</div>
@@ -150,15 +154,14 @@ function lt(s,a,b){{ tl.fromTo(s,{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.2
 function ring(a,b,x,y,w,h){{ const e=mk(OV,'ring','',`left:${{x}}px;top:${{y}}px;width:${{w}}px;height:${{h}}px`); tl.fromTo(e,{{opacity:0,scale:1.25}},{{opacity:1,scale:1,duration:.18,ease:'back.out(2)'}},a); tl.to(e,{{opacity:.45,duration:.15}},b); tl.to(e,{{opacity:0,duration:.15}},a<{T['D2']}?{T['D2']-.2:.3f}:{T['BOARD']-.15:.3f}); }}
 function press(t,x,y){{ const e=mk(OV,'rip','',`left:${{x}}px;top:${{y}}px`); tl.fromTo(e,{{opacity:0,scale:1.6}},{{opacity:1,scale:.8,duration:.25,immediateRender:false}},t-.25); tl.to(e,{{opacity:0,scale:2,duration:.4}},t);
  ['ru','kz'].forEach(id=>{{ for(let k=0;k<6;k++) face(id,'shock',t+.35+k*.001); }}); }}
-function goal(t,n){{ const e=mk(DY,'goal','ГОООЛ!','left:225px;top:1010px'); tl.fromTo(e,{{opacity:0,scale:.3,rotation:-14}},{{opacity:1,scale:1,rotation:-7,duration:.28,ease:'back.out(2.2)'}},t); tl.to(e,{{opacity:0,scale:1.25,duration:.2}},t+.85);
+function goal(t,n){{ 
  const o=n?'ru':'kz'; face(o,'happy',t); tl.to('#'+o+'-p',{{y:-70,duration:.22,yoyo:true,repeat:9,ease:'power2.out'}},t);
  ['ru','kz'].forEach(id=>{{ tl.to('#'+id+'-armL',{{rotation:120,svgOrigin:'-190 -300',duration:.2}},t); tl.to('#'+id+'-armR',{{rotation:-120,svgOrigin:'190 -300',duration:.2}},t); tl.to(['#'+id+'-armL','#'+id+'-armR'],{{rotation:0,duration:.3}},t+2.6); }});
- tl.to('.cr',{{y:-34,duration:.2,yoyo:true,repeat:13,ease:'sine.inOut',stagger:{{each:.004,from:'random'}}}},t); }}
+}}
 const CF=['#FFD54A','#E5483C','#fff','#7CCBF2','#2A9155'];
 function cf(t,x,y,dx,dy,d,r,c){{ const e=mk(DY,'','',`left:${{x}}px;top:${{y-80}}px;width:18px;height:28px;background:${{CF[c]}};border-radius:4px;opacity:0;z-index:2`); tl.set(e,{{opacity:1}},t); tl.to(e,{{x:dx,y:dy,rotation:r,duration:d,ease:'none'}},t); tl.set(e,{{opacity:0}},t+d); }}
 document.querySelectorAll('.sn').forEach(c=>{{ const v=+c.dataset.v,p=+c.dataset.p*1960; tl.fromTo(c,{{y:p-20}},{{y:p-20+v*{D},duration:{D},ease:'none',modifiers:{{y:y=>(parseFloat(y)%1960)+'px'}}}},0); }});
-document.querySelectorAll('.cr').forEach((g,i)=>{{ if(i%3===0) tl.to(g,{{y:-8,duration:.34+ +g.dataset.k*.2,yoyo:true,repeat:Math.floor({D}/.6),ease:'sine.inOut'}},+g.dataset.k*.3); }});
-tl.to('.bm',{{rotation:4,svgOrigin:'540 40',duration:3.2,yoyo:true,repeat:{int(D/3.2)},ease:'sine.inOut',stagger:.5}},0);
+document.querySelectorAll('.bl').forEach((g,i)=>tl.fromTo(g,{{opacity:i%2?1:.35}},{{opacity:i%2?.35:1,duration:.5,yoyo:true,repeat:Math.floor({D}/.5),ease:'sine.inOut'}},0));
 {chr(10).join(js)}
 face('ru','happy',{T['BOARD']+.0:.3f}); face('kz','happy',{T['BOARD']:.3f});
 tl.set({{}},{{}},{D}); window.__timelines['main']=tl;
