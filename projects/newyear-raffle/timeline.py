@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 P=Path(__file__).parent; C=json.load(open(P/"audio/script.json")); TEMPO=1.1
-W={l["id"]:[w for w in json.load(open(P/f"audio/vo/{l['id']}.words.json")) if not w["word"].startswith("[")] for l in C["lines"]}
+W={l["id"]:[w for w in json.load(open(P/f"audio/vo2/{l['id']}.words.json")) if not w["word"].startswith("[")] for l in C["lines"]}
 end=lambda i:W[i][-1]["end"]/TEMPO
 at=lambda i,k:W[i][k]["start"]/TEMPO
 S={}; t=.25

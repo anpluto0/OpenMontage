@@ -6,7 +6,7 @@ P=Path(__file__).parent.parent; U=Path(sys.argv[1]); T=json.load(open(P/"timelin
 SRC={"A":"7992f291-IMG_2245.MP4","B":"43e8c9e7-IMG_2246.MP4","C":"80469f13-IMG_2249.MP4"}
 V={k:np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",str(U/f),"-vf",f"fps={FPS},scale={w0}:{h0}","-f","rawvideo","-pix_fmt","rgb24","-"],capture_output=True).stdout,np.uint8).reshape(-1,h0,w0,3) for k,f in SRC.items()}
 # камера: источник → [(исх. время, x, y, ширина)] ; высота = ширина*H/W
-CAM={"A":[(0,0,196,592)],"B":[(0,0,4,592),(15.9,0,4,592),(16.5,0,6,740)],"C":[(0,0,4,592),(9.0,0,4,592),(9.6,0,290,592),(11.75,0,290,592),(12.15,0,4,850)]}
+CAM={"A":[(0,0,196,592)],"B":[(0,0,58,592),(15.8,0,58,592),(16.15,0,204,660)],"C":[(0,0,58,592),(9.0,0,58,592),(9.6,0,290,592),(11.75,0,290,592),(12.05,0,212,676)]}
 def cam(k,t):
     c=CAM[k]
     if t<=c[0][0]: return c[0][1:]

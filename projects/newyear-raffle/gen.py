@@ -23,8 +23,8 @@ for l in C["lines"]:
 g1,g2=ST["L05"],ST["L07"]
 def names(line,rows,k,y0,x1,o):
     return [f"ring({W[line][i+o]['s']-.05:.3f},{W[line][i+o]['e']+.12:.3f},{110+34*k:.0f},{288+(290+122*i-y0)*k-44*k:.0f},{x1*k:.0f},{88*k:.0f});" for i in range(rows)]
-js+=names("L05",5,860/740,6,300,3)+names("L07",6,860/850,4,300,2)
-js+=[f"goal({g1:.3f},0);",f"goal({g2:.3f},1);",f"press({T['P1']:.3f},{110+296*860/592:.0f},{288+(444-4)*860/592:.0f});",f"press({T['P2']:.3f},{110+296*860/592:.0f},{288+(894-290)*860/592:.0f});"]
+js+=names("L05",5,860/660,204,300,3)+names("L07",6,860/676,212,300,2)
+js+=[f"goal({g1:.3f},0);",f"goal({g2:.3f},1);",f"press({T['P1']:.3f},{110+296*860/592:.0f},{288+(444-58)*860/592:.0f});",f"press({T['P2']:.3f},{110+296*860/592:.0f},{288+(894-290)*860/592:.0f});"]
 p1=next(w["s"] for w in W["L05"] if w["w"]=="десять"); p2=next(w["s"] for w in W["L07"] if w["w"]=="жиырма")
 def conf(t,n,seed):
     r=random.Random(seed); return "".join(f"cf({t+r.random()*.35:.2f},{r.randint(0,1080)},{r.randint(-60,60)},{r.randint(-300,300)},{r.randint(1300,2000)},{r.uniform(1.8,3):.2f},{r.randint(200,900)},{r.randint(0,4)});" for _ in range(n))
@@ -38,7 +38,7 @@ show("hook",-1,T["TAB"]); show("board",T["BOARD"],T["R2"]); show("r2",T["R2"],T[
 w1=W["L01"]; pick=lambda ln,s:next(w["s"] for w in W[ln] if w["w"].startswith(s))
 js+=[f"pop('#h1',.15);pulse('#h1',{pick('L01','Пятьсот'):.3f});",f"pop('#h2',.35);pulse('#h2',{pick('L01','одиннадцать'):.3f});",f"pop('#h3',{ST['L02']+.15:.3f});",
  f"win({T['TAB']:.3f},{T['BOARD']:.3f});",f"lt('#l1',{pick('L03','Четыреста'):.3f},{pick('L03','сто')-.05:.3f});",f"lt('#l2',{pick('L03','сто'):.3f},{T['D1']-.1:.3f});",
- f"lt('#z1',{g1+1.0:.3f},{T['D2']:.3f});",f"lt('#z2',{g2+1.0:.3f},{T['BOARD']:.3f});",f"lt('#ts1',{T['P1']+2.6:.3f},{T['D2']:.3f});",f"lt('#ts2',{T['P2']+2.3:.3f},{T['BOARD']:.3f});",
+ 
  f"pop('#pz1',{p1-.1:.3f});",f"pop('#pz2',{p2-.1:.3f});",
  f"stag('#board .wc',{T['BOARD']+.25:.3f},.09);",f"pop('#r2d',{pick('L10','третьего')-.1:.3f});",f"pop('#r2a',{pick('L10','пятидесяти')-.1:.3f});",f"pop('#r2b',{pick('L10','шестидесяти')-.2:.3f});",
  f"stag('#bg .pr',{pick('L11','Кім'):.3f},.16);",f"pulse('#pr1',{pick('L11','жүз'):.3f});"]
@@ -72,7 +72,7 @@ html,body{{margin:0;background:var(--dk)}}
 .sb{{left:110px;top:150px;width:860px;height:104px;z-index:9;display:flex;align-items:center;background:#F4F7F5;color:var(--ink);border-radius:24px;overflow:hidden;opacity:0}}
 .sb .m{{width:104px;height:104px;background:var(--g);display:flex;align-items:center;justify-content:center;flex:none}} .sb .m img{{width:72px;height:72px}}
 .sb div.t{{padding-left:28px;font-size:44px;line-height:1.08;white-space:nowrap}} .sb small{{display:block;font-size:27px;font-weight:500;color:#3D4A42;margin-top:2px}}
-.tag{{left:136px;top:1212px;height:46px;line-height:44px;padding:0 20px;border-radius:23px;font-size:27px;opacity:0;white-space:nowrap;background:rgba(20,22,27,.88)}}
+.tag{{left:136px;top:1222px;height:46px;line-height:44px;padding:0 20px;border-radius:23px;font-size:27px;opacity:0;white-space:nowrap;background:rgba(20,22,27,.88)}}
 .tag.r{{background:var(--red)}} .tag.r:before{{content:"";display:inline-block;width:16px;height:16px;border-radius:8px;background:#fff;margin-right:12px}}
 .panel{{left:70px;top:288px;width:940px;height:950px;z-index:5;opacity:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}}
 .cap{{left:60px;top:1262px;width:960px;text-align:center;opacity:0;z-index:12}}
@@ -99,12 +99,8 @@ html,body{{margin:0;background:var(--dk)}}
 <div id="ov" class="abs">
  <div id="l1" class="abs lt pz" style="left:150px;top:1000px">485 курьеров<small>50–124 доставки · 1-топ</small></div>
  <div id="l2" class="abs lt pz" style="left:150px;top:1000px">107 курьеров<small>125+ доставок · 2-топ</small></div>
- <div id="ts1" class="abs lt ring" style="left:114px;top:405px;width:356px;height:45px;border-width:5px;border-radius:16px"></div>
- <div id="ts2" class="abs lt ring" style="left:114px;top:391px;width:312px;height:43px;border-width:5px;border-radius:16px"></div>
- <div id="z1" class="abs lt" style="left:490px;top:400px;font-size:31px;line-height:1.2">= 16:55:43 по Алматы</div>
- <div id="z2" class="abs lt" style="left:446px;top:386px;font-size:31px;line-height:1.2">= 16:57:36 по Алматы</div>
- <div id="pz1" class="abs pz" style="right:136px;top:860px;font-size:56px;opacity:0">10 000 ₸<small>каждому · әрқайсысына</small></div>
- <div id="pz2" class="abs pz" style="right:136px;top:860px;font-size:56px;opacity:0">25 000 ₸<small>каждому · әрқайсысына</small></div>
+ <div id="pz1" class="abs pz" style="right:136px;top:640px;font-size:50px;padding:20px 26px 24px;opacity:0">10 000 ₸<small style="font-size:28px">каждому · әрқайсысына</small></div>
+ <div id="pz2" class="abs pz" style="right:136px;top:640px;font-size:50px;padding:20px 26px 24px;opacity:0">25 000 ₸<small style="font-size:28px">каждому · әрқайсысына</small></div>
 </div>
 <div id="hook" class="abs panel"><div class="big">Новогодний<br>розыгрыш</div><div class="kz">Жаңажылдық ұтыс ойыны</div>
  <div class="row" style="margin-top:50px"><div class="bx" id="h1" style="opacity:0;font-size:130px;line-height:1">592<div style="font-size:40px">курьера</div></div><div class="bx" id="h2" style="opacity:0;background:var(--yel);font-size:130px;line-height:1">11<div style="font-size:40px">победителей</div></div></div>
@@ -149,7 +145,7 @@ function tag(i,a,b,k,x){{ const e=mk(OV,'tag '+k,x); tl.to(e,{{opacity:1,duratio
 function show(id,a,b){{ const e='#'+id; if(a<0) gsap.set(e,{{opacity:1}}); else tl.fromTo(e,{{opacity:0,scale:.92}},{{opacity:1,scale:1,duration:.3,ease:'power3.out'}},a); tl.to(e,{{opacity:0,duration:.2}},b-.2); }}
 const pop=(s,t)=>tl.fromTo(s,{{opacity:0,scale:.5}},{{opacity:1,scale:1,duration:.35,ease:'back.out(2)'}},t), pulse=(s,t)=>tl.to(s,{{scale:1.05,duration:.18,yoyo:true,repeat:5,ease:'sine.inOut'}},t);
 const stag=(s,t,d)=>tl.fromTo(s,{{opacity:0,y:40}},{{opacity:1,y:0,duration:.3,ease:'back.out(1.6)',stagger:d}},t);
-function win(a,b){{ tl.to(['#phone','#frame'],{{opacity:1,duration:.25}},a); tl.to(['#phone','#frame'],{{opacity:0,duration:.2}},b-.1); tl.to(['#pz1','#z1','#ts1'],{{opacity:0,duration:.15}},{T['D2']-.2:.3f}); tl.to(['#pz2','#z2','#ts2'],{{opacity:0,duration:.15}},b-.15); }}
+function win(a,b){{ tl.to(['#phone','#frame'],{{opacity:1,duration:.25}},a); tl.to(['#phone','#frame'],{{opacity:0,duration:.2}},b-.1); tl.to(['#pz1'],{{opacity:0,duration:.15}},{T['D2']-.2:.3f}); tl.to(['#pz2'],{{opacity:0,duration:.15}},b-.15); }}
 function lt(s,a,b){{ tl.fromTo(s,{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.25,ease:'power3.out'}},a); tl.to(s,{{opacity:0,duration:.15}},b-.15); }}
 function ring(a,b,x,y,w,h){{ const e=mk(OV,'ring','',`left:${{x}}px;top:${{y}}px;width:${{w}}px;height:${{h}}px`); tl.fromTo(e,{{opacity:0,scale:1.25}},{{opacity:1,scale:1,duration:.18,ease:'back.out(2)'}},a); tl.to(e,{{opacity:.45,duration:.15}},b); tl.to(e,{{opacity:0,duration:.15}},a<{T['D2']}?{T['D2']-.2:.3f}:{T['BOARD']-.15:.3f}); }}
 function press(t,x,y){{ const e=mk(OV,'rip','',`left:${{x}}px;top:${{y}}px`); tl.fromTo(e,{{opacity:0,scale:1.6}},{{opacity:1,scale:.8,duration:.25,immediateRender:false}},t-.25); tl.to(e,{{opacity:0,scale:2,duration:.4}},t);
